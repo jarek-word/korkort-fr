@@ -67,10 +67,10 @@ footer{background:rgba(2,4,14,.7);border-top:1px solid var(--line);color:var(--m
 <section id="packs"><h2>Les packs de préparation</h2>
 <p>Le pack Essentiel donne accès aux PDF pendant 1 mois. Les trois autres packs donnent accès pendant 2 mois. <strong>Paiement en crypto-monnaie : jusqu'à 20 % de réduction</strong> (5 %, 10 %, 15 % ou 20 % selon le pack).</p>
 <div class="grid">
-<div class="card"><h3>Pack Essentiel</h3><div class="price">3 000 SEK</div><p class="crypto">En crypto : <b>2 850 SEK</b> (-5 %)</p><p class="dur">Accès 1 mois</p><ul><li>PDF du mois</li><li>Réponses commentées</li><li>Fiche des erreurs fréquentes</li><li>Mini-test d'autoévaluation</li></ul><a class="btn" href="#" data-pack="Essentiel">Commander</a></div>
-<div class="card"><h3>Pack Communauté</h3><div class="price">4 500 SEK</div><p class="crypto">En crypto : <b>4 050 SEK</b> (-10 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Essentiel</li><li>Mise à jour du mois suivant</li><li>Accès au groupe de candidats</li></ul><a class="btn" href="#" data-pack="Communauté">Commander</a></div>
-<div class="card"><h3>Pack Coaching</h3><div class="price">6 000 SEK</div><p class="crypto">En crypto : <b>5 100 SEK</b> (-15 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Communauté</li><li>Visioconférence</li></ul><a class="btn" href="#" data-pack="Coaching">Commander</a></div>
-<div class="card"><h3>Pack Urgence</h3><div class="price">7 000 SEK</div><p class="crypto">En crypto : <b>5 600 SEK</b> (-20 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Coaching</li><li>Assistance rapide</li></ul><a class="btn" href="#" data-pack="Urgence">Commander</a></div></div></section>
+<div class="card"><h3>Pack Essentiel</h3><div class="price">1 000 SEK</div><p class="crypto">En crypto : <b>950 SEK</b> (-5 %)</p><p class="dur">Accès 1 mois</p><ul><li>PDF du mois</li><li>Réponses commentées</li><li>Fiche des erreurs fréquentes</li><li>Mini-test d'autoévaluation</li></ul><a class="btn" href="#" data-pack="Essentiel">Commander</a></div>
+<div class="card"><h3>Pack Communauté</h3><div class="price">1 900 SEK</div><p class="crypto">En crypto : <b>1 710 SEK</b> (-10 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Essentiel</li><li>Mise à jour du mois suivant</li><li>Accès au groupe de candidats</li></ul><a class="btn" href="#" data-pack="Communauté">Commander</a></div>
+<div class="card"><h3>Pack Coaching</h3><div class="price">3 500 SEK</div><p class="crypto">En crypto : <b>2 975 SEK</b> (-15 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Communauté</li><li>Visioconférence</li></ul><a class="btn" href="#" data-pack="Coaching">Commander</a></div>
+<div class="card"><h3>Pack Urgence</h3><div class="price">5 000 SEK</div><p class="crypto">En crypto : <b>4 000 SEK</b> (-20 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Coaching</li><li>Assistance rapide</li></ul><a class="btn" href="#" data-pack="Urgence">Commander</a></div></div></section>
 
 <footer><strong style="color:#fff">© Examen Permis de Conduire</strong> – Préparation au permis de conduire suédois<br><a href="reclamation.html">Réclamation</a></footer>
 
@@ -96,7 +96,7 @@ const KEY='4f0dc39d-579b-4cdc-934d-4cde454ebf40';
 const ADDR={TRON:{n:'TRON (TRX)',s:'TRX',a:'TU37EKvoRPUM7gwTuVn4WS7YHaPy2hDo85'},DOGE:{n:'Dogecoin (DOGE)',s:'DOGE',a:'DNPukTMQghgy8ir5RUJSTKJ4FYT7TSt3KY'}};
 const PART={TRON:[['Paybis','https://paybis.com/buy-tron/'],['FastChange','https://fastchange.me/change/visamastercard_eur-itez_trx'],['Crypster','https://crypster.net/deal/visamastercard_eur-itez_trx']],DOGE:[['Paybis','https://paybis.com/buy-dogecoin/'],['FirstBTC','https://first-btc.io/exchange/cardeur-to-doge']]};
 const REF={TRON:{v:3.11,d:'26 novembre 2026'},DOGE:{v:0.5777,d:'26 novembre 2026'}};
-const PR={'Essentiel':[3000,5],'Communauté':[4500,10],'Coaching':[6000,15],'Urgence':[7000,20]};
+const PR={'Essentiel':[1000,5],'Communauté':[1900,10],'Coaching':[3500,15],'Urgence':[5000,20]};
 const B=['PDF de 95 questions (version du mois)','Réponses commentées','Fiche des erreurs fréquentes',"Mini-test d'autoévaluation"];
 const C2=B.concat(['Mise à jour du mois suivant','Accès au groupe de candidats']),C3=C2.concat(['Visioconférence']),C4=C3.concat(['Assistance rapide']);
 const PK={'Essentiel':{d:'1 mois',l:B},'Communauté':{d:'2 mois',l:C2},'Coaching':{d:'2 mois',l:C3},'Urgence':{d:'2 mois',l:C4}};
