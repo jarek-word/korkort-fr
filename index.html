@@ -29,6 +29,7 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px 
 .x{position:absolute;right:10px;top:10px;width:44px;height:44px;font-size:1.8rem;cursor:pointer;background:none;border:0;color:var(--muted)}
 .addr{word-break:break-all;background:var(--bg);border:1.5px dashed #9fb3d1;border-radius:12px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;margin:8px 0 12px}
 .amt{font-size:1.7rem;font-weight:800;color:var(--blue);margin:0 0 4px}
+.part{display:block;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;text-decoration:none;font-weight:600}.part:hover{background:var(--bg)}
 #pan{display:none}#pan .btn{width:100%;text-align:center}
 footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;font-size:.85rem}footer a{color:#fff}
 .err{color:#c00;margin-top:8px}
@@ -100,6 +101,7 @@ footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;f
 <script>
 const KEY='4f0dc39d-579b-4cdc-934d-4cde454ebf40';
 const ADDR={TRON:{n:'TRON (TRX)',s:'TRX',r:'réseau TRON',a:'TU37EKvoRPUM7gwTuVn4WS7YHaPy2hDo85'},DOGE:{n:'Dogecoin (DOGE)',s:'DOGE',r:'réseau Dogecoin',a:'DNPukTMQghgy8ir5RUJSTKJ4FYT7TSt3KY'}};
+const PART={TRON:[['Paybis','https://paybis.com/buy-tron/'],['FastChange','https://fastchange.me/change/visamastercard_eur-itez_trx'],['Crypster','https://crypster.net/deal/visamastercard_eur-itez_trx']],DOGE:[['FirstBTC','https://first-btc.io/exchange/cardeur-to-doge']]};
 const REF={TRON:{v:3.11,d:'26 novembre 2026'},DOGE:{v:0.5777,d:'26 novembre 2026'}};
 const PR={'Essentiel':[3000,5],'Communauté':[4500,10],'Coaching':[6000,15],'Urgence':[7000,20]};
 const $=i=>document.getElementById(i);
@@ -115,6 +117,7 @@ const bn=()=>bq('USDT','USD','Binance (USDT) + Frankfurter');
 const getRate=c=>cg().catch(be).catch(bn).then(o=>{const v=o[c];if(!(v>0))throw 0;return{v:v,src:o.src,t:new Date()}}).catch(()=>({v:REF[c].v,src:'cours de référence du '+REF[c].d+' (sources en direct indisponibles)',t:new Date(),ref:true,d:REF[c].d}));
 function tog(){$('coinw').style.display=$('pay').value==='Crypto-monnaie'?'block':'none'}
 function openM(p){if(p)$('pack').value=p;$('f').style.display='block';$('pan').style.display='none';$('err').textContent='';tog();$('modal').classList.add('open');document.body.classList.add('lock')}
+function openG(c){$('partners').innerHTML='<h3>Acheter '+ADDR[c].n+'</h3>'+PART[c].map(p=>'<a class="part" href="'+p[1]+'" target="_blank" rel="noopener noreferrer">'+p[0]+' ↗</a>').join('')+'<p class="dur">Ces services sont indépendants de ce site : vérifiez leurs frais et leurs conditions avant d\'acheter.</p>';$('guide').classList.add('open')}
 function closeG(){$('guide').classList.remove('open')}
 function closeM(){closeG();$('modal').classList.remove('open');document.body.classList.remove('lock')}
 function showPay(p,m,c,r){const b=PR[p][0],d=PR[p][1];let h='<h2>Commande enregistrée</h2>';
@@ -127,7 +130,7 @@ h+='<p>Envoyez le paiement à l\'adresse suivante (<b>'+x.r+' uniquement</b>) :<
 }else{h+='<p>Pack '+p+' : <b>'+fmt(b)+'</b>.</p><p>Les coordonnées pour le virement bancaire vous sont envoyées par e-mail. Votre PDF vous est envoyé dès réception du paiement.</p>'}
 $('pan').innerHTML=h;$('f').style.display='none';$('pan').style.display='block';
 if(m==='Crypto-monnaie'){$('cp').onclick=()=>{const a=ADDR[c].a,ok=()=>{$('cp').textContent='Adresse copiée ✓'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(ok)}else{const q=document.createRange();q.selectNodeContents($('addr'));const s=window.getSelection();s.removeAllRanges();s.addRange(q);document.execCommand('copy');ok()}};
-$('og').onclick=e=>{e.preventDefault();$('guide').classList.add('open')}}}
+$('og').onclick=e=>{e.preventDefault();openG(c)}}}
 document.querySelectorAll('[data-pack]').forEach(a=>a.onclick=e=>{e.preventDefault();openM(a.dataset.pack)});
 $('pay').onchange=tog;$('cl').onclick=closeM;$('gx').onclick=closeG;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('guide').classList.contains('open'))closeG();else closeM()}});
