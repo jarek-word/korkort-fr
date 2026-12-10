@@ -14,7 +14,7 @@ section{padding:52px 20px;max-width:1000px;margin:auto}
 .hero{background:linear-gradient(135deg,#006aa7,#0b2545);color:#fff;text-align:center;padding:72px 20px}
 .hero h1{font-size:clamp(1.7rem,6vw,2.8rem);max-width:800px;margin:0 auto 16px}.hero p{max-width:640px;margin:0 auto 24px}
 .pill{display:inline-block;background:var(--accent);color:#0b2545;font-weight:700;border-radius:999px;padding:6px 16px;margin-bottom:22px;font-size:.95rem}
-.btn{display:inline-block;padding:13px 26px;border-radius:12px;background:var(--accent);color:#0b2545;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;background:var(--accent);color:#0b2545;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit}.btn:disabled{opacity:.6;cursor:wait}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:20px}
 .card{background:#fff;padding:22px;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 4px 20px rgba(11,37,69,.07)}
 .price{font-size:2rem;font-weight:800;color:var(--blue)}.dur{color:var(--muted);font-size:.9rem}
@@ -28,6 +28,7 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px 
 .box{background:#fff;max-width:540px;margin:24px auto;padding:28px;border-radius:20px;position:relative}.box h2{padding-right:44px;font-size:1.5rem}
 .x{position:absolute;right:10px;top:10px;width:44px;height:44px;font-size:1.8rem;cursor:pointer;background:none;border:0;color:var(--muted)}
 .addr{word-break:break-all;background:var(--bg);border:1.5px dashed #9fb3d1;border-radius:12px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;margin:8px 0 12px}
+.amt{font-size:1.7rem;font-weight:800;color:var(--blue);margin:0 0 4px}
 #pan{display:none}#pan .btn{width:100%;text-align:center}
 footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;font-size:.85rem}footer a{color:#fff}
 .err{color:#c00;margin-top:8px}
@@ -80,7 +81,7 @@ footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;f
 <label>Date d'examen prévue (si connue)<input id="dt" type="date"></label>
 <label>Mode de paiement<select id="pay"><option value="Crypto-monnaie">Crypto-monnaie (réduction de 5 à 20 %)</option><option value="Virement bancaire">Virement bancaire</option></select></label>
 <div id="coinw"><label>Crypto-monnaie<select id="coin"><option value="TRON">TRON (TRX)</option><option value="DOGE">Dogecoin (DOGE)</option></select></label></div>
-<div class="err" id="err"></div><button class="btn" type="submit" style="margin-top:18px;width:100%">Envoyer la commande</button></form>
+<div class="err" id="err"></div><button class="btn" id="sb" type="submit" style="margin-top:18px;width:100%">Envoyer la commande</button></form>
 <div id="pan"></div></div></div>
 
 <div class="modal" id="guide"><div class="box"><button class="x" id="gx" type="button" aria-label="Fermer">&times;</button>
@@ -98,20 +99,30 @@ footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;f
 
 <script>
 const KEY='4f0dc39d-579b-4cdc-934d-4cde454ebf40';
-const ADDR={TRON:{n:'TRON (TRX)',r:'réseau TRON',a:'TU37EKvoRPUM7gwTuVn4WS7YHaPy2hDo85'},DOGE:{n:'Dogecoin (DOGE)',r:'réseau Dogecoin',a:'DNPukTMQghgy8ir5RUJSTKJ4FYT7TSt3KY'}};
+const ADDR={TRON:{n:'TRON (TRX)',s:'TRX',r:'réseau TRON',a:'TU37EKvoRPUM7gwTuVn4WS7YHaPy2hDo85'},DOGE:{n:'Dogecoin (DOGE)',s:'DOGE',r:'réseau Dogecoin',a:'DNPukTMQghgy8ir5RUJSTKJ4FYT7TSt3KY'}};
 const PR={'Essentiel':[3000,5],'Communauté':[4500,10],'Coaching':[6000,15],'Urgence':[7000,20]};
 const $=i=>document.getElementById(i);
 const fmt=n=>n.toLocaleString('fr-FR')+' SEK';
+const nf=(n,d)=>n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const tot=p=>Math.round(PR[p][0]*(100-PR[p][1])/100);
+const qty=(t,r)=>Math.ceil(t/r.v*100)/100;
+const tf=u=>{const ac=new AbortController(),id=setTimeout(()=>ac.abort(),6000);return fetch(u,{signal:ac.signal}).then(r=>{clearTimeout(id);if(!r.ok)throw 0;return r.json()})};
+const cg=()=>tf('https://api.coingecko.com/api/v3/simple/price?ids=tron,dogecoin&vs_currencies=sek').then(j=>({TRON:j.tron.sek,DOGE:j.dogecoin.sek,src:'CoinGecko'}));
+const bn=()=>Promise.all([tf('https://data-api.binance.vision/api/v3/ticker/price?symbols=%5B%22TRXUSDT%22%2C%22DOGEUSDT%22%5D'),tf('https://api.frankfurter.dev/v1/latest?base=USD&symbols=SEK')]).then(a=>{const o={};a[0].forEach(x=>o[x.symbol]=parseFloat(x.price));const s=a[1].rates.SEK;return{TRON:o.TRXUSDT*s,DOGE:o.DOGEUSDT*s,src:'Binance + Frankfurter'}});
+const getRate=c=>cg().catch(bn).then(o=>{const v=o[c];if(!(v>0))throw 0;return{v:v,src:o.src,t:new Date()}});
 function tog(){$('coinw').style.display=$('pay').value==='Crypto-monnaie'?'block':'none'}
 function openM(p){if(p)$('pack').value=p;$('f').style.display='block';$('pan').style.display='none';$('err').textContent='';tog();$('modal').classList.add('open');document.body.classList.add('lock')}
 function closeG(){$('guide').classList.remove('open')}
 function closeM(){closeG();$('modal').classList.remove('open');document.body.classList.remove('lock')}
-function showPay(p,m,c){const b=PR[p][0],d=PR[p][1];let h='<h2>Commande enregistrée</h2>';
-if(m==='Crypto-monnaie'){const t=Math.round(b*(100-d)/100),x=ADDR[c];
-h+='<p>Pack '+p+' : <b>'+fmt(t)+'</b> (prix '+fmt(b)+', réduction crypto de '+d+' %).</p><p>Envoyez l\'équivalent de ce montant en <b>'+x.n+'</b> à l\'adresse suivante (<b>'+x.r+' uniquement</b>) :</p><div class="addr" id="addr">'+x.a+'</div><button type="button" class="btn" id="cp">Copier l\'adresse</button><div class="warn">Vérifiez l\'adresse avant d\'envoyer : une erreur de paiement en crypto-monnaie est irréversible. Votre PDF vous est envoyé par e-mail dès réception du paiement.</div><p><a href="#" id="og">Je n\'ai pas de crypto : comment en acheter par carte</a></p>';
+function showPay(p,m,c,r){const b=PR[p][0],d=PR[p][1];let h='<h2>Commande enregistrée</h2>';
+if(m==='Crypto-monnaie'){const t=tot(p),x=ADDR[c];
+h+='<p>Pack '+p+' : '+fmt(t)+' (prix '+fmt(b)+', réduction crypto de '+d+' %).</p>';
+if(r){h+='<p style="margin-bottom:2px">Montant à envoyer :</p><div class="amt">'+nf(qty(t,r),2)+' '+x.s+'</div><p class="dur">Calculé en direct : 1 '+x.s+' = '+nf(r.v,4)+' SEK ('+r.src+', '+r.t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'). Ce montant est enregistré avec votre commande.</p>'}
+else{h+='<p>Le cours n\'a pas pu être récupéré : envoyez l\'équivalent de <b>'+fmt(t)+'</b> en '+x.n+' au cours du moment.</p>'}
+h+='<p>Envoyez le paiement à l\'adresse suivante (<b>'+x.r+' uniquement</b>) :</p><div class="addr" id="addr">'+x.a+'</div><button type="button" class="btn" id="cp">Copier l\'adresse</button><div class="warn">Vérifiez l\'adresse avant d\'envoyer : une erreur de paiement en crypto-monnaie est irréversible. Votre PDF vous est envoyé par e-mail dès réception du paiement.</div><p><a href="#" id="og">Je n\'ai pas de crypto : comment en acheter par carte</a></p>';
 }else{h+='<p>Pack '+p+' : <b>'+fmt(b)+'</b>.</p><p>Les coordonnées pour le virement bancaire vous sont envoyées par e-mail. Votre PDF vous est envoyé dès réception du paiement.</p>'}
 $('pan').innerHTML=h;$('f').style.display='none';$('pan').style.display='block';
-if(m==='Crypto-monnaie'){$('cp').onclick=()=>{const a=ADDR[c].a,ok=()=>{$('cp').textContent='Adresse copiée ✓'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(ok)}else{const r=document.createRange();r.selectNodeContents($('addr'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');ok()}};
+if(m==='Crypto-monnaie'){$('cp').onclick=()=>{const a=ADDR[c].a,ok=()=>{$('cp').textContent='Adresse copiée ✓'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(ok)}else{const q=document.createRange();q.selectNodeContents($('addr'));const s=window.getSelection();s.removeAllRanges();s.addRange(q);document.execCommand('copy');ok()}};
 $('og').onclick=e=>{e.preventDefault();$('guide').classList.add('open')}}}
 document.querySelectorAll('[data-pack]').forEach(a=>a.onclick=e=>{e.preventDefault();openM(a.dataset.pack)});
 $('pay').onchange=tog;$('cl').onclick=closeM;$('gx').onclick=closeG;
@@ -121,10 +132,13 @@ document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{$
 $('f').onsubmit=e=>{e.preventDefault();const g=i=>$(i).value.trim();
 if(!g('pn')||!g('nm')||!g('em')){$('err').textContent='Veuillez renseigner prénom, nom et e-mail.';return}
 if(KEY==='VOTRE_CLE_ICI'){$('err').textContent="Le formulaire n'est pas encore configuré.";return}
-const m=g('pay'),c=g('coin'),p=g('pack');
+const m=g('pay'),c=g('coin'),p=g('pack'),cry=m==='Crypto-monnaie',btn=$('sb');
+$('err').textContent='';btn.disabled=true;btn.textContent=cry?'Calcul du montant…':'Envoi…';
+(cry?getRate(c).catch(()=>null):Promise.resolve(null)).then(r=>{
 const fd=new FormData();fd.append('access_key',KEY);fd.append('from_name','Examen Permis de Conduire');fd.append('subject','Commande - '+p+' - '+g('nm'));
 fd.append('pack',p);fd.append('prenom',g('pn'));fd.append('nom',g('nm'));fd.append('email',g('em'));fd.append('telephone',g('tel')||'-');fd.append('date_examen',g('dt')||'-');fd.append('paiement',m);
-fd.append('crypto',m==='Crypto-monnaie'?c:'-');fd.append('montant_a_payer_sek',m==='Crypto-monnaie'?Math.round(PR[p][0]*(100-PR[p][1])/100):PR[p][0]);
-$('err').textContent='';
-fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(r=>r.json()).then(j=>{if(!j.success)throw 0;showPay(p,m,c)}).catch(()=>{$('err').textContent="L'envoi a échoué. Réessayez dans un instant."})};
+fd.append('crypto',cry?c:'-');fd.append('montant_a_payer_sek',cry?tot(p):PR[p][0]);
+fd.append('montant_crypto',cry&&r?nf(qty(tot(p),r),2)+' '+ADDR[c].s:'-');fd.append('cours_sek',cry&&r?nf(r.v,4)+' SEK ('+r.src+', '+r.t.toLocaleString('fr-FR')+')':'-');
+return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(x=>x.json()).then(j=>{if(!j.success)throw 0;showPay(p,m,c,r)})
+}).catch(()=>{$('err').textContent="L'envoi a échoué. Réessayez dans un instant."}).then(()=>{btn.disabled=false;btn.textContent='Envoyer la commande'})};
 </script></body></html>
