@@ -27,7 +27,7 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px 
 <div class="err" id="err"></div><button class="btn" type="submit" style="margin-top:18px;width:100%">Envoyer la réclamation</button></form>
 <div class="ok" id="ok"></div></main>
 <script>
-const KEY='VOTRE_CLE_ICI';
+const KEY='4f0dc39d-579b-4cdc-934d-4cde454ebf40';
 const $=i=>document.getElementById(i);
 function post(fd){return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(r=>r.json()).then(j=>{if(!j.success)throw new Error('send');return j})}
 $('f').onsubmit=ev=>{ev.preventDefault();const g=i=>$(i).value.trim();
