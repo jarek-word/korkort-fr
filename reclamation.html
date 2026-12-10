@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réclamation – Examen Permis de Conduire</title>
+<style>:root{--bg:#f4f7fb;--ink:#0b2545;--accent:#fecc02;--blue:#006aa7}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg)}
+header{background:var(--blue);color:#fff;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}header a{color:#fff;text-decoration:none}
+main{max-width:560px;margin:24px auto;background:#fff;padding:24px;border-radius:16px;box-shadow:0 4px 20px rgba(11,37,69,.07)}
+h1{font-size:1.4rem;line-height:1.25;margin:0 0 .5em}
+label{display:block;margin-top:14px;font-weight:600;font-size:.9rem}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #c9d4e5;border-radius:12px;font-size:16px;font-family:inherit;margin-top:4px;background:#fff}textarea{min-height:110px}
+.btn{display:block;padding:13px 26px;border-radius:12px;background:var(--accent);color:#0b2545;font-weight:700;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.ok{display:none;background:#e6f4ea;border-left:4px solid #2a9d4f;padding:12px 16px;border-radius:0 12px 12px 0;margin-top:14px}.err{color:#c00;margin-top:8px}</style></head><body>
+<header><b>Examen Permis de Conduire</b><a href="index.html">← Page d'accueil</a></header>
+<main><h1>Réclamation : je n'ai pas reçu mon PDF</h1>
+<p>Utilisez ce formulaire si vous n'avez rien reçu 24 h après votre paiement. Reprenez les informations de votre commande et ajoutez des captures d'écran du paiement.</p>
+<form id="f" novalidate>
+<label>Nom complet (comme dans la commande)<input id="n" autocomplete="name" required></label>
+<label>E-mail utilisé pour la commande<input id="e" type="email" autocomplete="email" required></label>
+<label>Téléphone<input id="t" type="tel" autocomplete="tel"></label>
+<label>Pack<select id="p"><option>Essentiel</option><option>Communauté</option><option>Coaching</option><option>Urgence</option></select></label>
+<label>Mode de paiement<select id="m"><option>Crypto-monnaie</option><option>Virement bancaire</option></select></label>
+<label>Date du paiement<input id="d" type="date"></label>
+<label>Montant envoyé (ex. 120 SEK)<input id="a"></label>
+<label>Identifiant ou hash de la transaction (facultatif)<input id="x"></label>
+<label>Message<textarea id="g" required></textarea></label>
+<label>Captures d'écran du paiement (3 images max, 5 Mo chacune)<input id="fl" type="file" accept="image/*" multiple></label>
+<div class="err" id="err"></div><button class="btn" type="submit" style="margin-top:18px;width:100%">Envoyer la réclamation</button></form>
+<div class="ok" id="ok"></div></main>
+<script>
+const KEY='VOTRE_CLE_ICI';
+const $=i=>document.getElementById(i);
+function post(fd){return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(r=>r.json()).then(j=>{if(!j.success)throw new Error('send');return j})}
+$('f').onsubmit=ev=>{ev.preventDefault();const g=i=>$(i).value.trim();
+if(!g('n')||!g('e')||!g('g')){$('err').textContent='Veuillez renseigner votre nom, votre e-mail et votre message.';return}
+if(KEY==='VOTRE_CLE_ICI'){$('err').textContent="Le formulaire n'est pas encore configuré.";return}
+const fl=Array.from($('fl').files);
+if(fl.length>3||fl.some(f=>f.size>5242880||f.type.indexOf('image/')!==0)){$('err').textContent='3 images maximum, 5 Mo chacune.';return}
+const d={name:g('n'),email:g('e'),telephone:g('t')||'-',pack:g('p'),paiement:g('m'),date_paiement:g('d')||'-',montant_envoye:g('a')||'-',reference_transaction:g('x')||'-',message:g('g')};
+const mk=files=>{const fd=new FormData();fd.append('access_key',KEY);fd.append('from_name','Examen Permis de Conduire');fd.append('subject','Reclamation - '+d.name+' - '+d.email);Object.keys(d).forEach(k=>fd.append(k,d[k]));files.forEach(f=>fd.append('attachment',f));return fd};
+const btn=$('f').querySelector('button');btn.disabled=true;$('err').textContent='';
+const run=fl.length?post(mk(fl)).then(()=>true).catch(()=>{d.captures_non_transmises=fl.map(f=>f.name).join(', ');return post(mk([])).then(()=>false)}):post(mk([])).then(()=>true);
+run.then(ok=>{btn.disabled=false;$('f').style.display='none';$('ok').style.display='block';$('ok').textContent=ok?'Votre réclamation a bien été envoyée. Nous vous répondrons par e-mail.':"Votre réclamation a été envoyée, mais les captures n'ont pas pu être jointes. Répondez à notre e-mail en les ajoutant."}).catch(()=>{btn.disabled=false;$('err').textContent="L'envoi du formulaire a échoué. Réessayez dans un instant."})};
+</script></body></html>
