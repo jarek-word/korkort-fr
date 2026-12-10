@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f3a">
-<meta name="description" content="PDF de 95 questions pour préparer le permis de conduire suédois (körkort B), rédigé par Erik Johansson, ancien cadre de Trafikverket. Jusqu'à 20 % de réduction en crypto-monnaie.">
-<title>Examen Permis de Conduire – Préparation au körkort suédois</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f3a">
+<meta name="description" content="PDF med 95 frågor för att förbereda det svenska körkortsprovet (körkort B), skriven av Erik Johansson, tidigare chef på Trafikverket. Upp till 20 % rabatt med kryptovaluta.">
+<title>Körkortsprov – Förberedelse inför det svenska körkortet</title>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('js')</script>
 <style>:root{--bg:#f6f7f9;--surface:#fff;--ink:#14213d;--muted:#5b6678;--navy:#0b1f3a;--blue:#1e4fa3;--gold:#b8903a;--line:#e3e7ee;--serif:Georgia,'Iowan Old Style','Times New Roman',serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.7;color:var(--ink);background:var(--bg)}body.lock{overflow:hidden}
 h1,h2,h3{line-height:1.25;margin:0 0 .5em;color:var(--navy)}h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}h2{font-size:clamp(1.5rem,5vw,2rem)}h3{font-size:1.1rem;font-weight:700}p{margin:0 0 1em}a{color:var(--blue)}
 section>h2::after{content:"";display:block;width:48px;height:3px;background:var(--gold);margin-top:10px}
-header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);height:64px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-header b{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--navy)}header nav{display:flex;gap:22px;flex-wrap:wrap;font-size:.92rem;align-items:center}header nav a{color:var(--ink);text-decoration:none;font-weight:500;transition:color .2s}header nav a:hover{color:var(--blue)}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);height:64px;padding:0 24px;display:flex;align-items:center;justify-content:flex-start;gap:14px}
+header b{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--navy);margin-right:auto}header nav{display:flex;gap:22px;flex-wrap:wrap;font-size:.92rem;align-items:center}header nav a{color:var(--ink);text-decoration:none;font-weight:500;transition:color .2s}header nav a:hover{color:var(--blue)}
 header nav a.claim{border:1px solid var(--navy);color:var(--navy);border-radius:8px;padding:6px 14px;font-weight:600;transition:background .2s,color .2s}header nav a.claim:hover{background:var(--navy);color:#fff}
+.lang{display:flex;gap:4px}.lang button{border:1px solid #cbd3df;background:#fff;color:var(--ink);border-radius:6px;padding:4px 9px;font:600 .8rem inherit;font-family:inherit;cursor:pointer}.lang button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .burger{display:none;width:44px;height:44px;border:0;background:none;color:var(--navy);font-size:1.8rem;cursor:pointer;line-height:1}
 section{padding:60px 20px;max-width:1000px;margin:auto}
 .hero{background:var(--navy);color:#fff;text-align:center;padding:92px 20px 84px;border-bottom:4px solid var(--gold)}
@@ -57,94 +58,179 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px so
 footer{background:var(--navy);color:#b6c2d6;text-align:center;padding:32px 20px;font-size:.85rem}footer a{color:#fff}
 .err{color:#b42318;margin-top:8px}
 @media(max-width:700px){.burger{display:block}header nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(16,24,40,.1);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px}header nav.open{display:flex}header nav a{padding:14px 4px;border-bottom:1px solid var(--line)}header nav a.claim{border:0;border-radius:0;padding:14px 4px}header nav a.claim:hover{background:none;color:var(--blue)}.box{margin:0;min-height:100%;border-radius:0}}</style></head><body>
-<header><b>Examen Permis de Conduire</b><button class="burger" id="bg" type="button" aria-label="Menu" aria-expanded="false">☰</button><nav id="nav"><a href="#accueil">Accueil</a><a href="#auteur">L'auteur</a><a href="#packs">Packs</a><a href="#resultats">Résultats</a><a class="claim" href="reclamation.html">Réclamation</a></nav></header>
+<header><b data-i="brand">Körkortsprov</b><nav id="nav"><a href="#accueil" data-i="nav.home">Hem</a><a href="#auteur" data-i="nav.auth">Författaren</a><a href="#packs" data-i="nav.packs">Paket</a><a href="#resultats" data-i="nav.res">Resultat</a><a class="claim" href="reclamation.html" data-h="reclamation.html" data-i="nav.claim">Reklamation</a></nav><div class="lang"><button type="button" data-lang="sv" class="on">SV</button><button type="button" data-lang="en">EN</button></div><button class="burger" id="bg" type="button" data-ia="menu" aria-label="Meny" aria-expanded="false">☰</button></header>
 
-<div id="accueil" class="hero"><h1>Réussissez votre examen du permis de conduire en Suède</h1>
-<p>Guide PDF de préparation au permis de conduire, comprenant 95 questions destinées à aider les candidats à se préparer à l'épreuve théorique et à l'épreuve pratique de conduite en Suède.<br>Rédigé par Erik Johansson, ancien cadre de Trafikverket.</p>
-<div class="pill">Jusqu'à 20 % de réduction pour tout paiement en crypto-monnaie</div><br>
-<a class="btn" href="#packs">Voir les packs</a></div>
+<div id="accueil" class="hero"><h1 data-i="h1">Klara ditt körkortsprov i Sverige</h1>
+<p data-i="h1p">PDF-guide för körkortsprovet med 95 frågor som hjälper kandidater att förbereda sig inför både teoriprovet och körprovet i Sverige.<br>Skriven av Erik Johansson, tidigare chef på Trafikverket.</p>
+<div class="pill" data-i="pill">Upp till 20 % rabatt vid betalning med kryptovaluta</div><br>
+<a class="btn" href="#packs" data-i="seeb">Se paketen</a></div>
 
-<section><h2>Pourquoi ce guide ?</h2><div class="grid">
-<div class="card"><h3>95 questions</h3><p>Un document PDF de 95 questions de révision pour vous entraîner et mesurer votre progression.</p></div>
-<div class="card"><h3>Mis à jour chaque mois</h3><p>Un résumé des sujets à réviser, établi à partir des sources publiques de Trafikverket : changements de règles, actualités et programme officiel du teoriprov.</p></div>
-<div class="card"><h3>Facile à utiliser</h3><p>PDF à télécharger, imprimer ou lire sur téléphone.</p></div></div>
-<h2 style="margin-top:44px">Comment ça marche</h2>
-<ol><li>Choisissez un pack et cliquez sur Commander.</li><li>Remplissez le formulaire et choisissez votre mode de paiement : virement ou crypto-monnaie.</li><li>Effectuez le paiement avec les informations affichées.</li><li>Recevez votre PDF par e-mail dès réception du paiement.</li></ol></section>
+<section><h2 data-i="why">Varför den här guiden?</h2><div class="grid">
+<div class="card"><h3 data-i="c1h">95 frågor</h3><p data-i="c1p">Ett PDF-dokument med 95 repetitionsfrågor som låter dig öva och mäta dina framsteg.</p></div>
+<div class="card"><h3 data-i="c2h">Uppdateras varje månad</h3><p data-i="c2p">En sammanfattning av vad du bör repetera, baserad på Trafikverkets offentliga källor: regeländringar, nyheter och det officiella programmet för teoriprovet.</p></div>
+<div class="card"><h3 data-i="c3h">Enkel att använda</h3><p data-i="c3p">PDF att ladda ner, skriva ut eller läsa på mobilen.</p></div></div>
+<h2 style="margin-top:44px" data-i="how">Så fungerar det</h2>
+<ol><li data-i="s1">Välj ett paket och klicka på Beställ.</li><li data-i="s2">Fyll i formuläret och välj betalsätt: banköverföring eller kryptovaluta.</li><li data-i="s3">Genomför betalningen med den information som visas.</li><li data-i="s4">Få din PDF via e-post så snart betalningen har mottagits.</li></ol></section>
 
-<section id="auteur"><h2>L'auteur : Erik Johansson</h2>
-<p>Erik Johansson est ancien cadre de Trafikverket, l'administration suédoise des transports, qui organise les examens du permis de conduire. Son expérience professionnelle lui a également permis de comprendre les difficultés rencontrées par les candidats, notamment dans leur préparation théorique, leur compréhension des règles et leur approche des examens.</p>
-<h3>Une nouvelle mission : accompagner les candidats</h3>
-<p>Après plusieurs années de carrière dans l'environnement administratif des transports, Erik Johansson a choisi de consacrer une partie de son temps à l'accompagnement pédagogique des candidats au permis de conduire.</p>
-<p>Son objectif est simple : rendre les informations plus accessibles, aider les candidats à mieux comprendre les exigences suédoises et leur permettre de préparer leurs examens avec davantage de méthode et de confiance.</p>
-<p>Il ne prétend pas remplacer les auto-écoles ni les organismes officiels. Son rôle est celui d'un accompagnateur expérimenté qui partage ses connaissances et aide les candidats à mieux organiser leur apprentissage.</p>
-<h3>Son document de préparation : un PDF actualisé chaque mois</h3>
-<p>Le document suit les évolutions et les actualisations des informations relatives à la circulation routière. Il est révisé chaque mois : Erik effectue régulièrement de nouvelles recherches, vérifie les informations disponibles et apporte les modifications nécessaires afin de proposer aux candidats un support de travail aussi actuel et pertinent que possible.</p>
-<p>Ce PDF n'est donc pas un simple document statique : c'est un support évolutif, conçu pour accompagner les candidats tout au long de leur préparation.</p>
-<h3>Sa philosophie</h3>
-<blockquote>« Un candidat bien préparé est avant tout un candidat qui comprend. Mon objectif n'est pas simplement de l'aider à mémoriser des réponses, mais de lui permettre de comprendre les règles, de reconnaître les situations et d'aborder son examen avec confiance. »</blockquote></section>
+<section id="auteur"><h2 data-i="ah">Författaren: Erik Johansson</h2>
+<p data-i="a1">Erik Johansson är tidigare chef på Trafikverket, den svenska transportmyndigheten som organiserar körkortsproven. Hans yrkeserfarenhet har också gett honom förståelse för de svårigheter som kandidater möter, framför allt i den teoretiska förberedelsen, i förståelsen av reglerna och i sättet att ta sig an proven.</p>
+<h3 data-i="a2h">Ett nytt uppdrag: att stötta kandidaterna</h3>
+<p data-i="a2">Efter flera år i transportsektorns administrativa miljö har Erik Johansson valt att ägna en del av sin tid åt pedagogiskt stöd till körkortselever.</p>
+<p data-i="a3">Hans mål är enkelt: att göra informationen mer tillgänglig, hjälpa kandidater att bättre förstå de svenska kraven och låta dem förbereda sina prov med mer metod och självförtroende.</p>
+<p data-i="a4">Han gör inte anspråk på att ersätta trafikskolor eller myndigheter. Hans roll är en erfaren vägledare som delar med sig av sin kunskap och hjälper kandidater att organisera sitt lärande bättre.</p>
+<h3 data-i="a5h">Hans förberedelsedokument: en PDF som uppdateras varje månad</h3>
+<p data-i="a5">Dokumentet följer utvecklingen och uppdateringarna av informationen om vägtrafik. Det revideras varje månad: Erik gör regelbundet nya efterforskningar, kontrollerar tillgänglig information och gör de ändringar som behövs för att ge kandidaterna ett så aktuellt och relevant arbetsmaterial som möjligt.</p>
+<p data-i="a6">Den här PDF:en är alltså inte ett statiskt dokument: det är ett levande stöd, utformat för att följa kandidaterna under hela förberedelsen.</p>
+<h3 data-i="a7h">Hans filosofi</h3>
+<blockquote data-i="quote">”En väl förberedd kandidat är framför allt en kandidat som förstår. Mitt mål är inte att bara hjälpa dig lära dig svar utantill, utan att låta dig förstå reglerna, känna igen situationerna och gå in i provet med självförtroende.”</blockquote></section>
 
-<section id="packs"><h2>Les packs de préparation</h2>
-<p>Le pack Essentiel donne accès aux PDF pendant 1 mois. Les trois autres packs donnent accès pendant 2 mois. <strong>Paiement en crypto-monnaie : jusqu'à 20 % de réduction</strong> (5 %, 10 %, 15 % ou 20 % selon le pack) et réception automatique du PDF.</p>
+<section id="packs"><h2 data-i="ph">Förberedelsepaketen</h2>
+<p data-i="pintro">Paketet Grund ger tillgång till PDF-filerna i 1 månad. De tre andra paketen ger tillgång i 2 månader. <strong>Betalning med kryptovaluta: upp till 20 % rabatt</strong> (5 %, 10 %, 15 % eller 20 % beroende på paket) och automatisk leverans av PDF:en.</p>
 <div class="grid">
-<div class="card"><h3>Pack Essentiel</h3><div class="price">1 000 SEK</div><p class="crypto">En crypto : <b>950 SEK</b> (-5 %)</p><p class="dur">Accès 1 mois</p><ul><li>PDF du mois</li><li>Réponses commentées</li><li>Fiche des erreurs fréquentes</li><li>Mini-test d'autoévaluation</li></ul><a class="btn" href="#" data-pack="Essentiel">Commander</a></div>
-<div class="card"><h3>Pack Communauté</h3><div class="price">1 900 SEK</div><p class="crypto">En crypto : <b>1 710 SEK</b> (-10 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Essentiel</li><li>Mise à jour du mois suivant</li><li>Accès au groupe de candidats</li></ul><a class="btn" href="#" data-pack="Communauté">Commander</a></div>
-<div class="card"><h3>Pack Coaching</h3><div class="price">3 500 SEK</div><p class="crypto">En crypto : <b>2 975 SEK</b> (-15 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Communauté</li><li>Visioconférence</li></ul><a class="btn" href="#" data-pack="Coaching">Commander</a></div>
-<div class="card"><h3>Pack Urgence</h3><div class="price">5 000 SEK</div><p class="crypto">En crypto : <b>4 000 SEK</b> (-20 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Coaching</li><li>Assistance rapide</li></ul><a class="btn" href="#" data-pack="Urgence">Commander</a></div></div></section>
+<div class="card"><h3 data-i="pk.e">Paket Grund</h3><div class="price">1 000 SEK</div><p class="crypto" data-i="crl" data-a="950 SEK" data-d="5">Med krypto: <b>950 SEK</b> (-5 %)</p><p class="dur" data-i="dur1">Tillgång 1 månad</p><ul><li data-i="f.pdf">Månadens PDF</li><li data-i="f.rep">Kommenterade svar</li><li data-i="f.err">Blad med vanliga fel</li><li data-i="f.mini">Litet självtest</li></ul><a class="btn" href="#" data-pack="Essentiel" data-i="order">Beställ</a></div>
+<div class="card"><h3 data-i="pk.c">Paket Community</h3><div class="price">1 900 SEK</div><p class="crypto" data-i="crl" data-a="1 710 SEK" data-d="10">Med krypto: <b>1 710 SEK</b> (-10 %)</p><p class="dur" data-i="dur2">Tillgång 2 månader</p><ul><li data-i="f.alle">Allt i paketet Grund</li><li data-i="f.upd">Uppdatering nästa månad</li><li data-i="f.group">Tillgång till kandidatgruppen</li></ul><a class="btn" href="#" data-pack="Communauté" data-i="order">Beställ</a></div>
+<div class="card"><h3 data-i="pk.co">Paket Coaching</h3><div class="price">3 500 SEK</div><p class="crypto" data-i="crl" data-a="2 975 SEK" data-d="15">Med krypto: <b>2 975 SEK</b> (-15 %)</p><p class="dur" data-i="dur2">Tillgång 2 månader</p><ul><li data-i="f.allc">Allt i paketet Community</li><li data-i="f.visio">Videokonferens</li></ul><a class="btn" href="#" data-pack="Coaching" data-i="order">Beställ</a></div>
+<div class="card"><h3 data-i="pk.u">Paket Akut</h3><div class="price">5 000 SEK</div><p class="crypto" data-i="crl" data-a="4 000 SEK" data-d="20">Med krypto: <b>4 000 SEK</b> (-20 %)</p><p class="dur" data-i="dur2">Tillgång 2 månader</p><ul><li data-i="f.allco">Allt i paketet Coaching</li><li data-i="f.fast">Snabb support</li></ul><a class="btn" href="#" data-pack="Urgence" data-i="order">Beställ</a></div></div></section>
 
-<section id="resultats"><h2>Les résultats de nos candidats</h2>
+<section id="resultats"><h2 data-i="rh">Våra kandidaters resultat</h2>
 <div class="grid kpis" data-step="150">
-<div class="card"><div class="kpi"><span class="cnt" data-to="8609">8 609</span> / <span class="cnt" data-to="8946">8 946</span></div><p class="dur" style="margin:0">candidats reçus</p></div>
-<div class="card"><div class="kpi"><span class="cnt" data-to="96.2" data-d="1" data-s=" %">96,2 %</span></div><p class="dur" style="margin:0">de réussite globale</p></div>
-<div class="card"><div class="kpi"><span class="cnt" data-to="100" data-s=" %">100 %</span></div><p class="dur" style="margin:0">de réussite avec les packs Coaching et Urgence</p></div></div>
+<div class="card"><div class="kpi"><span class="cnt" data-to="8609">8 609</span> / <span class="cnt" data-to="8946">8 946</span></div><p class="dur" style="margin:0" data-i="k1">godkända kandidater</p></div>
+<div class="card"><div class="kpi"><span class="cnt" data-to="96.2" data-d="1" data-p="1">96,2 %</span></div><p class="dur" style="margin:0" data-i="k2">godkända totalt</p></div>
+<div class="card"><div class="kpi"><span class="cnt" data-to="100" data-p="1">100 %</span></div><p class="dur" style="margin:0" data-i="k3">godkända med paketen Coaching och Akut</p></div></div>
 
-<h3>Évolution du taux de réussite, 2018 – 2026</h3>
-<div class="chart" data-step="225"><svg viewBox="0 -8 660 280" role="img" aria-label="Courbe du taux de réussite par année de 2018 à 2026">
+<h3 data-i="ch">Utveckling av andelen godkända, 2018 – 2026</h3>
+<div class="chart" data-step="225"><svg viewBox="0 -8 660 280" role="img" data-ia="ca" aria-label="Kurva över andelen godkända per år, 2018 till 2026">
 <g stroke="#e3e7ee"><line x1="50" y1="20" x2="610" y2="20"/><line x1="50" y1="90" x2="610" y2="90"/><line x1="50" y1="160" x2="610" y2="160"/><line x1="50" y1="230" x2="610" y2="230"/></g>
-<g font-size="12" fill="#5b6678" text-anchor="end"><text x="42" y="24">100 %</text><text x="42" y="94">90 %</text><text x="42" y="164">80 %</text><text x="42" y="234">70 %</text></g>
+<g font-size="12" fill="#5b6678" text-anchor="end"><text x="42" y="24">100%</text><text x="42" y="94">90%</text><text x="42" y="164">80%</text><text x="42" y="234">70%</text></g>
 <polygon points="50,31.2 120,30.5 190,208.3 260,75.3 330,85.8 400,20 470,20 540,21.4 610,20 610,230 50,230" fill="rgba(30,79,163,.10)"/>
 <polyline pathLength="1" points="50,31.2 120,30.5 190,208.3 260,75.3 330,85.8 400,20 470,20 540,21.4 610,20" fill="none" stroke="#1e4fa3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <g fill="#fff" stroke="#1e4fa3" stroke-width="2.5"><circle cx="50" cy="31.2" r="4.5"/><circle cx="120" cy="30.5" r="4.5"/><circle cx="190" cy="208.3" r="4.5"/><circle cx="260" cy="75.3" r="4.5"/><circle cx="330" cy="85.8" r="4.5"/><circle cx="400" cy="20" r="4.5"/><circle cx="470" cy="20" r="4.5"/><circle cx="540" cy="21.4" r="4.5"/><circle cx="610" cy="20" r="4.5"/></g>
-<g class="vals" font-size="12" font-weight="700" fill="#0b1f3a" text-anchor="middle"><text class="cnt" x="50" y="19" data-to="98.4" data-d="1" data-s=" %">98,4 %</text><text class="cnt" x="120" y="18" data-to="98.5" data-d="1" data-s=" %">98,5 %</text><text class="cnt" x="190" y="196" data-to="73.1" data-d="1" data-s=" %">73,1 %</text><text class="cnt" x="260" y="63" data-to="92.1" data-d="1" data-s=" %">92,1 %</text><text class="cnt" x="330" y="74" data-to="90.6" data-d="1" data-s=" %">90,6 %</text><text class="cnt" x="400" y="8" data-to="100" data-s=" %">100 %</text><text class="cnt" x="470" y="8" data-to="100" data-s=" %">100 %</text><text class="cnt" x="540" y="9" data-to="99.8" data-d="1" data-s=" %">99,8 %</text><text class="cnt" x="610" y="8" data-to="100" data-s=" %">100 %</text></g>
+<g class="vals" font-size="12" font-weight="700" fill="#0b1f3a" text-anchor="middle"><text class="cnt" x="50" y="19" data-to="98.4" data-d="1" data-p="1">98,4 %</text><text class="cnt" x="120" y="18" data-to="98.5" data-d="1" data-p="1">98,5 %</text><text class="cnt" x="190" y="196" data-to="73.1" data-d="1" data-p="1">73,1 %</text><text class="cnt" x="260" y="63" data-to="92.1" data-d="1" data-p="1">92,1 %</text><text class="cnt" x="330" y="74" data-to="90.6" data-d="1" data-p="1">90,6 %</text><text class="cnt" x="400" y="8" data-to="100" data-p="1">100 %</text><text class="cnt" x="470" y="8" data-to="100" data-p="1">100 %</text><text class="cnt" x="540" y="9" data-to="99.8" data-d="1" data-p="1">99,8 %</text><text class="cnt" x="610" y="8" data-to="100" data-p="1">100 %</text></g>
 <g font-size="12" fill="#5b6678" text-anchor="middle"><text x="50" y="252">2018</text><text x="120" y="252">2019</text><text x="190" y="252">2020</text><text x="260" y="252">2021</text><text x="330" y="252">2022</text><text x="400" y="252">2023</text><text x="470" y="252">2024</text><text x="540" y="252">2025</text><text x="610" y="252">2026</text></g></svg></div>
 
-<h3>Taux de réussite par année</h3>
-<div class="tw"><table><thead><tr><th>Année</th><th class="n">Taux de réussite</th></tr></thead><tbody>
-<tr><td>2018</td><td class="n cnt" data-to="98.4" data-d="1" data-s=" %">98,4 %</td></tr><tr><td>2019</td><td class="n cnt" data-to="98.5" data-d="1" data-s=" %">98,5 %</td></tr><tr><td>2020</td><td class="n cnt" data-to="73.1" data-d="1" data-s=" %">73,1 %</td></tr><tr><td>2021</td><td class="n cnt" data-to="92.1" data-d="1" data-s=" %">92,1 %</td></tr><tr><td>2022</td><td class="n cnt" data-to="90.6" data-d="1" data-s=" %">90,6 %</td></tr><tr><td>2023</td><td class="n top cnt" data-to="100" data-s=" %">100 %</td></tr><tr><td>2024</td><td class="n top cnt" data-to="100" data-s=" %">100 %</td></tr><tr><td>2025</td><td class="n cnt" data-to="99.8" data-d="1" data-s=" %">99,8 %</td></tr><tr><td>2026</td><td class="n top cnt" data-to="100" data-s=" %">100 %</td></tr>
-<tr class="tot"><td>Total 2018 – 2026 (8 609 réussites sur 8 946 candidats, 337 échecs)</td><td class="n cnt" data-to="96.2" data-d="1" data-s=" %">96,2 %</td></tr></tbody></table></div>
+<h3 data-i="yh">Andel godkända per år</h3>
+<div class="tw"><table><thead><tr><th data-i="th.y">År</th><th class="n" data-i="th.r">Andel godkända</th></tr></thead><tbody>
+<tr><td>2018</td><td class="n cnt" data-to="98.4" data-d="1" data-p="1">98,4 %</td></tr><tr><td>2019</td><td class="n cnt" data-to="98.5" data-d="1" data-p="1">98,5 %</td></tr><tr><td>2020</td><td class="n cnt" data-to="73.1" data-d="1" data-p="1">73,1 %</td></tr><tr><td>2021</td><td class="n cnt" data-to="92.1" data-d="1" data-p="1">92,1 %</td></tr><tr><td>2022</td><td class="n cnt" data-to="90.6" data-d="1" data-p="1">90,6 %</td></tr><tr><td>2023</td><td class="n top cnt" data-to="100" data-p="1">100 %</td></tr><tr><td>2024</td><td class="n top cnt" data-to="100" data-p="1">100 %</td></tr><tr><td>2025</td><td class="n cnt" data-to="99.8" data-d="1" data-p="1">99,8 %</td></tr><tr><td>2026</td><td class="n top cnt" data-to="100" data-p="1">100 %</td></tr>
+<tr class="tot"><td data-i="tot">Totalt 2018 – 2026 (8 609 godkända av 8 946 kandidater, 337 underkända)</td><td class="n cnt" data-to="96.2" data-d="1" data-p="1">96,2 %</td></tr></tbody></table></div>
 
-<h3>Résultats par pack</h3>
-<div class="tw"><table><thead><tr><th>Pack</th><th class="n">Taux de réussite</th><th class="n">Part des souscriptions</th><th class="n">Part des échecs</th></tr></thead><tbody>
-<tr><td>Coaching</td><td class="n top cnt" data-to="100" data-s=" %">100 %</td><td class="n cnt" data-to="29" data-s=" %">29 %</td><td class="n cnt" data-to="0" data-s=" %">0 %</td></tr>
-<tr><td>Urgence</td><td class="n top cnt" data-to="100" data-s=" %">100 %</td><td class="n cnt" data-to="42" data-s=" %">42 %</td><td class="n cnt" data-to="0" data-s=" %">0 %</td></tr>
-<tr><td>Communauté</td><td class="n cnt" data-to="90.8" data-d="1" data-s=" %">90,8 %</td><td class="n cnt" data-to="11" data-s=" %">11 %</td><td class="n cnt" data-to="27" data-s=" %">27 %</td></tr>
-<tr><td>Essentiel</td><td class="n cnt" data-to="84.7" data-d="1" data-s=" %">84,7 %</td><td class="n cnt" data-to="18" data-s=" %">18 %</td><td class="n cnt" data-to="73" data-s=" %">73 %</td></tr></tbody></table></div></section>
+<h3 data-i="ph2">Resultat per paket</h3>
+<div class="tw"><table><thead><tr><th data-i="th.p">Paket</th><th class="n" data-i="th.r">Andel godkända</th><th class="n" data-i="th.s">Andel av beställningarna</th><th class="n" data-i="th.f">Andel av de underkända</th></tr></thead><tbody>
+<tr><td data-i="n.co">Coaching</td><td class="n top cnt" data-to="100" data-p="1">100 %</td><td class="n cnt" data-to="29" data-p="1">29 %</td><td class="n cnt" data-to="0" data-p="1">0 %</td></tr>
+<tr><td data-i="n.u">Akut</td><td class="n top cnt" data-to="100" data-p="1">100 %</td><td class="n cnt" data-to="42" data-p="1">42 %</td><td class="n cnt" data-to="0" data-p="1">0 %</td></tr>
+<tr><td data-i="n.c">Community</td><td class="n cnt" data-to="90.8" data-d="1" data-p="1">90,8 %</td><td class="n cnt" data-to="11" data-p="1">11 %</td><td class="n cnt" data-to="27" data-p="1">27 %</td></tr>
+<tr><td data-i="n.e">Grund</td><td class="n cnt" data-to="84.7" data-d="1" data-p="1">84,7 %</td><td class="n cnt" data-to="18" data-p="1">18 %</td><td class="n cnt" data-to="73" data-p="1">73 %</td></tr></tbody></table></div></section>
 
-<footer><strong style="color:#fff">© Examen Permis de Conduire</strong> – Préparation au permis de conduire suédois<br><a href="reclamation.html">Réclamation</a></footer>
+<footer><span data-i="foot"><strong style="color:#fff">© Körkortsprov</strong> – Förberedelse inför det svenska körkortet</span><br><a href="reclamation.html" data-h="reclamation.html" data-i="nav.claim">Reklamation</a></footer>
 
-<div class="modal" id="modal"><div class="box"><button class="x" id="cl" type="button" aria-label="Fermer">&times;</button>
+<div class="modal" id="modal"><div class="box"><button class="x" id="cl" type="button" data-ia="close" aria-label="Stäng">&times;</button>
 <form id="f" novalidate>
-<h2>Votre commande</h2>
-<label>Pack<select id="pack"><option>Essentiel</option><option>Communauté</option><option>Coaching</option><option>Urgence</option></select></label>
-<label>Prénom<input id="pn" autocomplete="given-name" required></label>
-<label>Nom<input id="nm" autocomplete="family-name" required></label>
-<label>E-mail<input id="em" type="email" autocomplete="email" required></label>
-<label>Téléphone<input id="tel" type="tel" autocomplete="tel"></label>
-<label>Date d'examen prévue (si connue)<input id="dt" type="date"></label>
-<div class="lbl">Mode de paiement</div>
+<h2 data-i="mh">Din beställning</h2>
+<label><span data-i="l.pack">Paket</span><select id="pack"><option value="Essentiel" data-i="n.e">Grund</option><option value="Communauté" data-i="n.c">Community</option><option value="Coaching" data-i="n.co">Coaching</option><option value="Urgence" data-i="n.u">Akut</option></select></label>
+<label><span data-i="l.fn">Förnamn</span><input id="pn" autocomplete="given-name" required></label>
+<label><span data-i="l.ln">Efternamn</span><input id="nm" autocomplete="family-name" required></label>
+<label><span data-i="l.em">E-post</span><input id="em" type="email" autocomplete="email" required></label>
+<label><span data-i="l.tel">Telefon</span><input id="tel" type="tel" autocomplete="tel"></label>
+<label><span data-i="l.dt">Planerat provdatum (om känt)</span><input id="dt" type="date"></label>
+<div class="lbl" data-i="l.pay">Betalsätt</div>
 <div class="opts"><input type="hidden" id="pay" value="Crypto-monnaie">
-<button type="button" class="opt" data-v="Crypto-monnaie" aria-pressed="true"><span class="tag">⚡ Réception automatique</span><b>Crypto-monnaie</b><span class="op" id="pc"></span><small>Réduction de 5 à 20 % selon le pack. Votre PDF vous est envoyé automatiquement dès que le paiement est confirmé.</small></button>
-<button type="button" class="opt" data-v="Virement bancaire" aria-pressed="false"><span class="tag slow">🕒 Sous 24 h</span><b>Virement bancaire</b><span class="op" id="pv"></span><small>Prix normal, sans réduction. PDF envoyé sous 24 h après la confirmation du virement.</small></button></div>
-<div id="coinw"><label>Crypto-monnaie<select id="coin"><option value="TRON">TRON (TRX)</option><option value="DOGE">Dogecoin (DOGE)</option></select></label></div>
-<div class="err" id="err"></div><button class="btn" id="sb" type="submit" style="margin-top:18px;width:100%">Envoyer la commande</button></form>
+<button type="button" class="opt" data-v="Crypto-monnaie" aria-pressed="true"><span class="tag" data-i="o1t">⚡ Automatisk leverans</span><b data-i="o1n">Kryptovaluta</b><span class="op" id="pc"></span><small data-i="o1s">Rabatt på 5 till 20 % beroende på paket. Din PDF skickas automatiskt så snart betalningen är bekräftad.</small></button>
+<button type="button" class="opt" data-v="Virement bancaire" aria-pressed="false"><span class="tag slow" data-i="o2t">🕒 Inom 24 h</span><b data-i="o2n">Banköverföring</b><span class="op" id="pv"></span><small data-i="o2s">Ordinarie pris, ingen rabatt. PDF skickas inom 24 h efter att överföringen har bekräftats.</small></button></div>
+<div id="coinw"><label><span data-i="l.coin">Kryptovaluta</span><select id="coin"><option value="TRON">TRON (TRX)</option><option value="DOGE">Dogecoin (DOGE)</option></select></label></div>
+<div class="err" id="err"></div><button class="btn" id="sb" type="submit" style="margin-top:18px;width:100%" data-i="send">Skicka beställningen</button></form>
 <div id="pan"></div></div></div>
 
-<div class="modal" id="guide"><div class="box"><button class="x" id="gx" type="button" aria-label="Fermer">&times;</button>
-<h2>Acheter de la crypto par carte</h2><div id="gbody"></div></div></div>
+<div class="modal" id="guide"><div class="box"><button class="x" id="gx" type="button" data-ia="close" aria-label="Stäng">&times;</button>
+<h2 data-i="gh">Köp krypto med kort</h2><div id="gbody"></div></div></div>
 
 <script>
+const LANGS={sv:{loc:'sv-SE',p:' %',i:0},en:{loc:'en-GB',p:'%',i:1},fr:{loc:'fr-FR',p:' %',i:2}};
+let lang='sv';const SVK={};
+document.querySelectorAll('[data-i]').forEach(el=>{el._sv=el.innerHTML;if(!(el.dataset.i in SVK))SVK[el.dataset.i]=el.innerHTML});
+const S={
+title:['Körkortsprov – Förberedelse inför det svenska körkortet','Driving Licence Exam – Preparation for the Swedish driving licence','Examen Permis de Conduire – Préparation au körkort suédois'],
+desc:['PDF med 95 frågor för att förbereda det svenska körkortsprovet (körkort B), skriven av Erik Johansson, tidigare chef på Trafikverket. Upp till 20 % rabatt med kryptovaluta.','PDF of 95 questions to prepare for the Swedish driving licence exam (körkort B), written by Erik Johansson, former executive at Trafikverket. Up to 20% off with cryptocurrency.',"PDF de 95 questions pour préparer le permis de conduire suédois (körkort B), rédigé par Erik Johansson, ancien cadre de Trafikverket. Jusqu'à 20 % de réduction en crypto-monnaie."],
+menu:['Meny','Menu','Menu'],close:['Stäng','Close','Fermer'],
+ca:['Kurva över andelen godkända per år, 2018 till 2026','Line chart of the pass rate by year, 2018 to 2026','Courbe du taux de réussite par année de 2018 à 2026'],
+m1:['1 månad','1 month','1 mois'],m2:['2 månader','2 months','2 mois'],
+'fl.pdf':['PDF med 95 frågor (månadens version)','PDF of 95 questions (version of the month)','PDF de 95 questions (version du mois)'],
+tw:['⏳ Väntar på bekräftelse av din betalning… {t} kvar','⏳ Waiting for confirmation of your payment… {t} remaining','⏳ En attente de confirmation de votre paiement… {t} restantes'],
+te:['⌛ Tidsfristen på 30 minuter har gått ut. Om du har betalat, klicka nedan.','⌛ The 30-minute window has expired. If you have paid, click below.','⌛ Le délai de 30 minutes est écoulé. Si vous avez payé, cliquez ci-dessous.'],
+done:['✅ Betalning genomförd','✅ Payment made','✅ Paiement effectué'],
+sending:['Skickar…','Sending…','Envoi…'],
+calc:['Beräknar beloppet…','Calculating the amount…','Calcul du montant…'],
+fail:['Sändningen misslyckades. Försök igen om en stund.','Sending failed. Please try again in a moment.',"L'envoi a échoué. Réessayez dans un instant."],
+req:['Fyll i förnamn, efternamn och e-post.','Please enter your first name, last name and email.','Veuillez renseigner prénom, nom et e-mail.'],
+cfg:['Formuläret är inte konfigurerat än.','The form is not configured yet.',"Le formulaire n'est pas encore configuré."],
+copy:['Kopiera adressen','Copy the address',"Copier l'adresse"],copied:['Adressen kopierad ✓','Address copied ✓','Adresse copiée ✓'],
+rsRef:['referenskurs den {d} (livekällor otillgängliga)','reference rate of {d} (live sources unavailable)','cours de référence du {d} (sources en direct indisponibles)'],
+gb:["<p>Köp din krypto med kort hos en partner: den skickas direkt till betalningsadressen för din beställning.</p><ol><li>Klicka på en partners knapp: ett fönster öppnas, låt den här sidan vara öppen.</li><li>Välj <b>{n}</b> och ange beloppet du vill köpa: minst <b>{q} {s}</b>, plus en liten marginal för avgifter.</li><li>Välj kortbetalning.</li><li>När tjänsten frågar efter mottagaradressen, klistra in adressen du kopierade på den här sidan.</li><li>Skapa ett konto och verifiera din identitet om tjänsten kräver det, betala sedan med kort.</li><li>När betalningen är bekräftad, gå tillbaka till den här sidan: knappen ”Betalning genomförd” visas under förloppsindikatorn efter 3 minuter.</li></ol>",
+"<p>Buy your crypto by card from a partner: it is sent directly to your order's payment address.</p><ol><li>Click a partner's button: a window opens, keep this page open.</li><li>Choose <b>{n}</b> and enter the amount to buy: at least <b>{q} {s}</b>, plus a small margin for fees.</li><li>Choose card payment.</li><li>When the service asks for the receiving address, paste the address you copied on this page.</li><li>Create an account and verify your identity if the service requires it, then pay by card.</li><li>Once the payment is confirmed, come back to this page: the “Payment made” button appears under the progress bar after 3 minutes.</li></ol>",
+"<p>Achetez votre crypto par carte chez un partenaire : elle est envoyée directement à l'adresse de paiement de votre commande.</p><ol><li>Cliquez sur le bouton d'un partenaire : une fenêtre s'ouvre, gardez cette page ouverte.</li><li>Choisissez <b>{n}</b> et saisissez le montant à acheter : au moins <b>{q} {s}</b>, plus une petite marge pour les frais.</li><li>Choisissez le paiement par carte bancaire.</li><li>Quand le service demande l'adresse de réception, collez l'adresse copiée sur cette page.</li><li>Créez un compte et vérifiez votre identité si le service le demande, puis payez par carte.</li><li>Une fois le paiement confirmé, revenez sur cette page : le bouton « Paiement effectué » apparaît sous la jauge après 3 minutes.</li></ol>"],
+cr:["<h2>Beställning registrerad</h2>{pp}<p style='margin-bottom:2px'>Belopp att skicka:</p><div class='amt'>{q}</div>{info}<p>Skicka betalningen till följande adress:</p><div class='addr' id='addr'>{a}</div><button type='button' class='btn' id='cp'>{cp}</button><div id='prog'><div class='pbar'><i id='pf' style='width:100%'></i></div><p class='dur' id='pt'></p><button type='button' class='btn' id='done' style='display:none'>{dn}</button></div><div class='err' id='fin'></div><div class='buy' id='buy'><h3>Köp med ditt kort</h3><div class='row'>{parts}</div><p class='dur' style='margin-top:10px'>Dessa tjänster är oberoende av den här webbplatsen: kontrollera deras avgifter och villkor innan du köper.</p></div><div class='note'>💳 Ingen direkt kortbetalning. Klicka på partnerlänken och klistra in den här adressen som mottagaradress vid köpet. <a href='#' id='vs'>Se stegen</a></div>",
+"<h2>Order recorded</h2>{pp}<p style='margin-bottom:2px'>Amount to send:</p><div class='amt'>{q}</div>{info}<p>Send the payment to the following address:</p><div class='addr' id='addr'>{a}</div><button type='button' class='btn' id='cp'>{cp}</button><div id='prog'><div class='pbar'><i id='pf' style='width:100%'></i></div><p class='dur' id='pt'></p><button type='button' class='btn' id='done' style='display:none'>{dn}</button></div><div class='err' id='fin'></div><div class='buy' id='buy'><h3>Buy with your card</h3><div class='row'>{parts}</div><p class='dur' style='margin-top:10px'>These services are independent of this site: check their fees and terms before buying.</p></div><div class='note'>💳 No direct card payment. Click the partner's link and paste this address as the receiving address when you buy. <a href='#' id='vs'>See the steps</a></div>",
+"<h2>Commande enregistrée</h2>{pp}<p style='margin-bottom:2px'>Montant à envoyer :</p><div class='amt'>{q}</div>{info}<p>Envoyez le paiement à l'adresse suivante :</p><div class='addr' id='addr'>{a}</div><button type='button' class='btn' id='cp'>{cp}</button><div id='prog'><div class='pbar'><i id='pf' style='width:100%'></i></div><p class='dur' id='pt'></p><button type='button' class='btn' id='done' style='display:none'>{dn}</button></div><div class='err' id='fin'></div><div class='buy' id='buy'><h3>Acheter avec votre carte</h3><div class='row'>{parts}</div><p class='dur' style='margin-top:10px'>Ces services sont indépendants de ce site : vérifiez leurs frais et leurs conditions avant d'acheter.</p></div><div class='note'>💳 Pas de paiement direct par carte. Cliquez sur le lien du partenaire et collez cette adresse comme adresse de réception lors de l'achat. <a href='#' id='vs'>Voir les étapes</a></div>"],
+'cr.p':['<p>{p}: {t} (pris {b}, kryptorabatt på {r}).</p>','<p>{p}: {t} (price {b}, crypto discount of {r}).</p>','<p>{p} : {t} (prix {b}, réduction crypto de {r}).</p>'],
+'cr.live':['Beräknat i realtid: 1 {s} = {v} SEK ({src}, {h}). Beloppet sparas med din beställning.','Calculated live: 1 {s} = {v} SEK ({src}, {h}). This amount is recorded with your order.','Calculé en direct : 1 {s} = {v} SEK ({src}, {h}). Ce montant est enregistré avec votre commande.'],
+'cr.ref':['Livekurserna är inte tillgängliga: beloppet beräknas efter referenskursen den {d} (1 {s} = {v} SEK). Det sparas med din beställning.','Live rate sources are unavailable: the amount is calculated at the reference rate of {d} (1 {s} = {v} SEK). It is recorded with your order.','Les sources de cours en direct sont indisponibles : le montant est calculé au cours de référence du {d} (1 {s} = {v} SEK). Il est enregistré avec votre commande.'],
+fin:["<h2>✅ Betalning anmäld</h2><p>Tack! Vi tar hänsyn till din transaktion och validerar åtgärden automatiskt så snart vi har tillräckligt många bekräftelser. Du får din PDF via e-post.</p><h3>Sammanfattning av betalningen</h3><ul class='sum'><li><b>Paket:</b> {p} (tillgång {d})</li><li><b>Belopp:</b> {t} (kryptorabatt på {r})</li><li><b>Skickat i:</b> {c}, dvs. {q}</li><li><b>Använd kurs:</b> {k}</li><li><b>Betalningsadress:</b> {a}</li><li><b>E-post:</b> {e}</li><li><b>Datum:</b> {dt}</li></ul><h3>Det här får du</h3><ul>{l}</ul><p class='dur' style='margin-top:18px'>Har du inte fått din PDF inom 24 timmar efter betalningen? <a href='{u}'>Gör en reklamation</a>.</p>",
+"<h2>✅ Payment reported</h2><p>Thank you! We will take your transaction into account and validate the operation automatically as soon as we have enough confirmations. You will receive your PDF by email.</p><h3>Payment summary</h3><ul class='sum'><li><b>Pack:</b> {p} (access {d})</li><li><b>Amount:</b> {t} (crypto discount of {r})</li><li><b>Sent in:</b> {c}, i.e. {q}</li><li><b>Rate used:</b> {k}</li><li><b>Payment address:</b> {a}</li><li><b>Email:</b> {e}</li><li><b>Date:</b> {dt}</li></ul><h3>What you will receive</h3><ul>{l}</ul><p class='dur' style='margin-top:18px'>Haven't received your PDF within 24 h of your payment? <a href='{u}'>Make a complaint</a>.</p>",
+"<h2>✅ Paiement déclaré</h2><p>Merci ! Nous allons prendre votre transaction en compte et valider automatiquement l'opération dès que nous aurons assez de confirmations. Vous recevrez votre PDF par e-mail.</p><h3>Récapitulatif du paiement</h3><ul class='sum'><li><b>Pack :</b> {p} (accès {d})</li><li><b>Montant :</b> {t} (réduction crypto de {r})</li><li><b>Envoyé en :</b> {c}, soit {q}</li><li><b>Cours utilisé :</b> {k}</li><li><b>Adresse de paiement :</b> {a}</li><li><b>E-mail :</b> {e}</li><li><b>Date :</b> {dt}</li></ul><h3>Ce que vous allez recevoir</h3><ul>{l}</ul><p class='dur' style='margin-top:18px'>Vous n'avez pas reçu votre PDF dans les 24 h suivant votre paiement ? <a href='{u}'>Faire une réclamation</a>.</p>"],
+bk:["<h2>Din registrering</h2><h3>Tack!</h3><p>Tack {n}! Din registrering är mottagen.</p><p>Vi kontaktar dig via e-post (<b>{e}</b>) med bankuppgifter och instruktioner för överföringen. Kom ihåg att kontrollera skräpposten.</p><p>När överföringen är gjord får du din PDF inom 24 timmar efter att din betalning har bekräftats. En direktöverföring bekräftas omedelbart; för en vanlig överföring räknar du med 24 timmar utöver bankens handläggningstid.</p>{v}<p>Om du inte har fått något efter den tiden, öppna fliken ”Reklamation”: den finns i menyn högst upp på sidan (☰-ikonen på mobil) och längst ned på sidan. <a href='{u}'>Gör en reklamation</a></p>",
+"<h2>Your registration</h2><h3>Thank you!</h3><p>Thank you {n}! Your registration has been recorded.</p><p>We will contact you by email (<b>{e}</b>) to send you the bank details and the transfer instructions. Remember to check your spam folder.</p><p>Once the transfer is made, you will receive your PDF within 24 h after your payment is confirmed. An instant transfer is confirmed immediately; for a standard transfer, allow 24 h on top of the bank's processing time.</p>{v}<p>If you have received nothing after that time, open the “Complaint” tab: it is in the menu at the top of the page (☰ icon on mobile) and at the bottom of the page. <a href='{u}'>Make a complaint</a></p>",
+"<h2>Votre inscription</h2><h3>Merci !</h3><p>Merci {n} ! Votre inscription est bien enregistrée.</p><p>Nous allons vous contacter par e-mail (<b>{e}</b>) pour vous communiquer les coordonnées bancaires et les instructions de virement. Pensez à vérifier vos courriers indésirables.</p><p>Une fois le virement effectué, vous recevrez votre PDF sous 24 h après la confirmation de votre paiement. Un virement instantané est confirmé aussitôt ; pour un virement classique, comptez 24 h en plus des délais bancaires.</p>{v}<p>Si vous n'avez rien reçu passé ce délai, ouvrez l'onglet « Réclamation » : il se trouve dans le menu en haut de la page (icône ☰ sur mobile) et en bas de page. <a href='{u}'>Faire une réclamation</a></p>"],
+bkv:['<p>Vi kontaktar dig också per telefon eller e-post för att bekräfta ditt WhatsApp-nummer, så att vi kan organisera din videokonferens och kommunicera lättare.</p>','<p>We will also contact you by phone or email to confirm your WhatsApp number, so that we can organise your video conference and communicate more easily.</p>',"<p>Nous allons aussi vous contacter par téléphone ou par e-mail pour confirmer votre numéro WhatsApp, afin d'organiser votre visioconférence et d'échanger plus facilement.</p>"]
+};
+const D={
+brand:['Driving Licence Exam','Examen Permis de Conduire'],
+'nav.home':['Home','Accueil'],'nav.auth':['The author',"L'auteur"],'nav.packs':['Packs','Packs'],'nav.res':['Results','Résultats'],'nav.claim':['Complaint','Réclamation'],
+h1:['Pass your driving licence exam in Sweden','Réussissez votre examen du permis de conduire en Suède'],
+h1p:['PDF preparation guide for the driving licence exam, with 95 questions designed to help candidates prepare for both the theory test and the practical driving test in Sweden.<br>Written by Erik Johansson, former executive at Trafikverket.','Guide PDF de préparation au permis de conduire, comprenant 95 questions destinées à aider les candidats à se préparer à l\'épreuve théorique et à l\'épreuve pratique de conduite en Suède.<br>Rédigé par Erik Johansson, ancien cadre de Trafikverket.'],
+pill:['Up to 20% off for any payment in cryptocurrency','Jusqu\'à 20 % de réduction pour tout paiement en crypto-monnaie'],
+seeb:['See the packs','Voir les packs'],
+why:['Why this guide?','Pourquoi ce guide ?'],
+c1h:['95 questions','95 questions'],c1p:['A PDF document of 95 revision questions to practise and measure your progress.','Un document PDF de 95 questions de révision pour vous entraîner et mesurer votre progression.'],
+c2h:['Updated every month','Mis à jour chaque mois'],c2p:["A summary of the topics to revise, drawn from Trafikverket's public sources: rule changes, news and the official theory test syllabus.",'Un résumé des sujets à réviser, établi à partir des sources publiques de Trafikverket : changements de règles, actualités et programme officiel du teoriprov.'],
+c3h:['Easy to use','Facile à utiliser'],c3p:['A PDF to download, print or read on your phone.','PDF à télécharger, imprimer ou lire sur téléphone.'],
+how:['How it works','Comment ça marche'],
+s1:['Choose a pack and click Order.','Choisissez un pack et cliquez sur Commander.'],s2:['Fill in the form and choose your payment method: bank transfer or cryptocurrency.','Remplissez le formulaire et choisissez votre mode de paiement : virement ou crypto-monnaie.'],s3:['Make the payment using the information shown.','Effectuez le paiement avec les informations affichées.'],s4:['Receive your PDF by email as soon as the payment is received.','Recevez votre PDF par e-mail dès réception du paiement.'],
+ah:['The author: Erik Johansson',"L'auteur : Erik Johansson"],
+a1:['Erik Johansson is a former executive at Trafikverket, the Swedish transport administration, which organises driving licence exams. His professional experience has also given him an understanding of the difficulties candidates face, particularly in their theoretical preparation, their understanding of the rules and their approach to the exams.',"Erik Johansson est ancien cadre de Trafikverket, l'administration suédoise des transports, qui organise les examens du permis de conduire. Son expérience professionnelle lui a également permis de comprendre les difficultés rencontrées par les candidats, notamment dans leur préparation théorique, leur compréhension des règles et leur approche des examens."],
+a2h:['A new mission: supporting candidates','Une nouvelle mission : accompagner les candidats'],
+a2:['After several years in the administrative side of transport, Erik Johansson chose to devote part of his time to educational support for driving licence candidates.',"Après plusieurs années de carrière dans l'environnement administratif des transports, Erik Johansson a choisi de consacrer une partie de son temps à l'accompagnement pédagogique des candidats au permis de conduire."],
+a3:['His goal is simple: to make information more accessible, to help candidates better understand Swedish requirements and to let them prepare for their exams with more method and confidence.','Son objectif est simple : rendre les informations plus accessibles, aider les candidats à mieux comprendre les exigences suédoises et leur permettre de préparer leurs examens avec davantage de méthode et de confiance.'],
+a4:['He does not claim to replace driving schools or official bodies. His role is that of an experienced guide who shares his knowledge and helps candidates organise their learning better.',"Il ne prétend pas remplacer les auto-écoles ni les organismes officiels. Son rôle est celui d'un accompagnateur expérimenté qui partage ses connaissances et aide les candidats à mieux organiser leur apprentissage."],
+a5h:['His preparation document: a PDF updated every month','Son document de préparation : un PDF actualisé chaque mois'],
+a5:['The document follows changes and updates to road traffic information. It is revised every month: Erik regularly carries out new research, checks the available information and makes the necessary changes so as to give candidates a working tool that is as current and relevant as possible.','Le document suit les évolutions et les actualisations des informations relatives à la circulation routière. Il est révisé chaque mois : Erik effectue régulièrement de nouvelles recherches, vérifie les informations disponibles et apporte les modifications nécessaires afin de proposer aux candidats un support de travail aussi actuel et pertinent que possible.'],
+a6:['This PDF is therefore not a static document: it is a living resource, designed to support candidates throughout their preparation.',"Ce PDF n'est donc pas un simple document statique : c'est un support évolutif, conçu pour accompagner les candidats tout au long de leur préparation."],
+a7h:['His philosophy','Sa philosophie'],
+quote:['“A well-prepared candidate is above all a candidate who understands. My goal is not simply to help you memorise answers, but to let you understand the rules, recognise situations and approach your exam with confidence.”',"« Un candidat bien préparé est avant tout un candidat qui comprend. Mon objectif n'est pas simplement de l'aider à mémoriser des réponses, mais de lui permettre de comprendre les règles, de reconnaître les situations et d'aborder son examen avec confiance. »"],
+ph:['The preparation packs','Les packs de préparation'],
+pintro:['The Essential pack gives access to the PDFs for 1 month. The other three packs give access for 2 months. <strong>Payment in cryptocurrency: up to 20% off</strong> (5%, 10%, 15% or 20% depending on the pack) and automatic delivery of the PDF.',"Le pack Essentiel donne accès aux PDF pendant 1 mois. Les trois autres packs donnent accès pendant 2 mois. <strong>Paiement en crypto-monnaie : jusqu'à 20 % de réduction</strong> (5 %, 10 %, 15 % ou 20 % selon le pack) et réception automatique du PDF."],
+'pk.e':['Essential Pack','Pack Essentiel'],'pk.c':['Community Pack','Pack Communauté'],'pk.co':['Coaching Pack','Pack Coaching'],'pk.u':['Urgent Pack','Pack Urgence'],
+crl:['With crypto: <b>{a}</b> (-{d}%)','En crypto : <b>{a}</b> (-{d} %)'],
+dur1:['Access for 1 month','Accès 1 mois'],dur2:['Access for 2 months','Accès 2 mois'],
+'f.pdf':['PDF of the month','PDF du mois'],'f.rep':['Annotated answers','Réponses commentées'],'f.err':['Common mistakes sheet','Fiche des erreurs fréquentes'],'f.mini':['Self-assessment mini-test',"Mini-test d'autoévaluation"],
+'f.alle':['Everything in the Essential pack','Tout le pack Essentiel'],'f.upd':["Next month's update",'Mise à jour du mois suivant'],'f.group':["Access to the candidates' group",'Accès au groupe de candidats'],
+'f.allc':['Everything in the Community pack','Tout le pack Communauté'],'f.visio':['Video conference','Visioconférence'],'f.allco':['Everything in the Coaching pack','Tout le pack Coaching'],'f.fast':['Fast assistance','Assistance rapide'],
+order:['Order','Commander'],
+rh:["Our candidates' results",'Les résultats de nos candidats'],
+k1:['candidates passed','candidats reçus'],k2:['overall pass rate','de réussite globale'],k3:['pass rate with the Coaching and Urgent packs','de réussite avec les packs Coaching et Urgence'],
+ch:['Pass rate trend, 2018 – 2026','Évolution du taux de réussite, 2018 – 2026'],
+yh:['Pass rate by year','Taux de réussite par année'],'th.y':['Year','Année'],'th.r':['Pass rate','Taux de réussite'],
+tot:['Total 2018 – 2026 (8,609 passed out of 8,946 candidates, 337 failed)','Total 2018 – 2026 (8 609 réussites sur 8 946 candidats, 337 échecs)'],
+ph2:['Results by pack','Résultats par pack'],'th.p':['Pack','Pack'],'th.s':['Share of subscriptions','Part des souscriptions'],'th.f':['Share of failures','Part des échecs'],
+'n.co':['Coaching','Coaching'],'n.u':['Urgent','Urgence'],'n.c':['Community','Communauté'],'n.e':['Essential','Essentiel'],
+foot:['<strong style="color:#fff">© Driving Licence Exam</strong> – Preparation for the Swedish driving licence','<strong style="color:#fff">© Examen Permis de Conduire</strong> – Préparation au permis de conduire suédois'],
+mh:['Your order','Votre commande'],'l.pack':['Pack','Pack'],'l.fn':['First name','Prénom'],'l.ln':['Last name','Nom'],'l.em':['Email','E-mail'],'l.tel':['Phone','Téléphone'],'l.dt':['Planned exam date (if known)',"Date d'examen prévue (si connue)"],'l.pay':['Payment method','Mode de paiement'],
+o1t:['⚡ Automatic delivery','⚡ Réception automatique'],o1n:['Cryptocurrency','Crypto-monnaie'],o1s:['5 to 20% discount depending on the pack. Your PDF is sent automatically as soon as the payment is confirmed.','Réduction de 5 à 20 % selon le pack. Votre PDF vous est envoyé automatiquement dès que le paiement est confirmé.'],
+o2t:['🕒 Within 24 h','🕒 Sous 24 h'],o2n:['Bank transfer','Virement bancaire'],o2s:['Regular price, no discount. PDF sent within 24 h after the transfer is confirmed.','Prix normal, sans réduction. PDF envoyé sous 24 h après la confirmation du virement.'],
+'l.coin':['Cryptocurrency','Crypto-monnaie'],send:['Send the order',"Envoyer la commande"],gh:['Buy crypto by card','Acheter de la crypto par carte']
+};
+const T=(k,v)=>{const i=LANGS[lang].i;let s=S[k]?S[k][i]:(i===0?SVK[k]:D[k][i-1]);if(s===undefined)s=k;return v?s.replace(/\{(\w+)\}/g,(m,x)=>x in v?v[x]:m):s};
+const LOC=()=>LANGS[lang].loc,P=()=>LANGS[lang].p,LQ=()=>lang==='sv'?'':'?lang='+lang;
+const fm=(v,d)=>v.toLocaleString(LOC(),{minimumFractionDigits:d,maximumFractionDigits:d});
+const set=(e,v)=>{e._v=v;e.textContent=fm(v,+e.dataset.d||0)+(e.dataset.p!==undefined?P():'')};
 (function(){if(!document.documentElement.classList.contains('js'))return;
-const fm=(v,d)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
-const set=(e,v)=>{e.textContent=fm(v,+e.dataset.d||0)+(e.dataset.s||'')};
 document.querySelectorAll('.cnt').forEach(e=>set(e,0));
 const run=(e,delay)=>{const to=parseFloat(e.dataset.to);setTimeout(()=>{const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/1400);set(e,to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else set(e,to)};requestAnimationFrame(f)},delay)};
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const b=en.target;io.unobserve(b);b.classList.add('in');const st=+b.dataset.step||0;b.querySelectorAll('.cnt').forEach((e,i)=>{let d=i*st;if(b.classList.contains('tw')){const tr=e.closest('tr');d=[].indexOf.call(tr.parentNode.children,tr)*80}run(e,d)})}),{threshold:.25});
@@ -152,16 +238,19 @@ document.querySelectorAll('.kpis,.chart,.tw').forEach(b=>io.observe(b))})();
 const KEY='4f0dc39d-579b-4cdc-934d-4cde454ebf40';
 const ADDR={TRON:{n:'TRON (TRX)',s:'TRX',a:'TU37EKvoRPUM7gwTuVn4WS7YHaPy2hDo85'},DOGE:{n:'Dogecoin (DOGE)',s:'DOGE',a:'DNPukTMQghgy8ir5RUJSTKJ4FYT7TSt3KY'}};
 const PART={TRON:[['Paybis','https://paybis.com/buy-tron/'],['FastChange','https://fastchange.me/change/visamastercard_eur-itez_trx'],['Crypster','https://crypster.net/deal/visamastercard_eur-itez_trx']],DOGE:[['Paybis','https://paybis.com/buy-dogecoin/'],['FirstBTC','https://first-btc.io/exchange/cardeur-to-doge']]};
-const REF={TRON:{v:3.11,d:'26 novembre 2026'},DOGE:{v:0.5777,d:'26 novembre 2026'}};
+const REF={TRON:{v:3.11,d:'2026-11-26'},DOGE:{v:0.5777,d:'2026-11-26'}};
 const PR={'Essentiel':[1000,5],'Communauté':[1900,10],'Coaching':[3500,15],'Urgence':[5000,20]};
-const B=['PDF de 95 questions (version du mois)','Réponses commentées','Fiche des erreurs fréquentes',"Mini-test d'autoévaluation"];
-const C2=B.concat(['Mise à jour du mois suivant','Accès au groupe de candidats']),C3=C2.concat(['Visioconférence']),C4=C3.concat(['Assistance rapide']);
-const PK={'Essentiel':{d:'1 mois',l:B},'Communauté':{d:'2 mois',l:C2},'Coaching':{d:'2 mois',l:C3},'Urgence':{d:'2 mois',l:C4}};
+const KK={'Essentiel':'e','Communauté':'c','Coaching':'co','Urgence':'u'};
+const PN=p=>T('n.'+KK[p]),PT=p=>T('pk.'+KK[p]);
+const B=['fl.pdf','f.rep','f.err','f.mini'];
+const C2=B.concat(['f.upd','f.group']),C3=C2.concat(['f.visio']),C4=C3.concat(['f.fast']);
+const PK={'Essentiel':{d:'m1',l:B},'Communauté':{d:'m2',l:C2},'Coaching':{d:'m2',l:C3},'Urgence':{d:'m2',l:C4}};
 const WAIT=180,TOTAL=1800;let tmr=null,ord=null;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[k]));
-const fmt=n=>n.toLocaleString('fr-FR')+' SEK';
-const nf=(n,d)=>n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const nf=(n,d,loc)=>n.toLocaleString(loc||LOC(),{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt=n=>n.toLocaleString(LOC())+' SEK';
+const dl=(iso,loc)=>new Date(iso).toLocaleDateString(loc||LOC(),{day:'numeric',month:'long',year:'numeric'});
 const tot=p=>Math.round(PR[p][0]*(100-PR[p][1])/100);
 const qty=(t,r)=>Math.ceil(t/r.v*100)/100;
 const tf=u=>{const ac=new AbortController(),id=setTimeout(()=>ac.abort(),6000);return fetch(u,{signal:ac.signal}).then(r=>{clearTimeout(id);if(!r.ok)throw 0;return r.json()})};
@@ -169,38 +258,37 @@ const cg=()=>tf('https://api.coingecko.com/api/v3/simple/price?ids=tron,dogecoin
 const bq=(q,fx,src)=>Promise.all([tf('https://data-api.binance.vision/api/v3/ticker/price?symbols=%5B%22TRX'+q+'%22%2C%22DOGE'+q+'%22%5D'),tf('https://api.frankfurter.dev/v1/latest?base='+fx+'&symbols=SEK')]).then(a=>{const o={};a[0].forEach(x=>o[x.symbol]=parseFloat(x.price));const s=a[1].rates.SEK;return{TRON:o['TRX'+q]*s,DOGE:o['DOGE'+q]*s,src:src}});
 const be=()=>bq('EUR','EUR','Binance (EUR) + Frankfurter');
 const bn=()=>bq('USDT','USD','Binance (USDT) + Frankfurter');
-const getRate=c=>cg().catch(be).catch(bn).then(o=>{const v=o[c];if(!(v>0))throw 0;return{v:v,src:o.src,t:new Date()}}).catch(()=>({v:REF[c].v,src:'cours de référence du '+REF[c].d+' (sources en direct indisponibles)',t:new Date(),ref:true,d:REF[c].d}));
-function upd(){const p=$('pack').value;$('pc').textContent=fmt(tot(p))+' (-'+PR[p][1]+' %)';$('pv').textContent=fmt(PR[p][0])}
+const getRate=c=>cg().catch(be).catch(bn).then(o=>{const v=o[c];if(!(v>0))throw 0;return{v:v,src:o.src,t:new Date()}}).catch(()=>({v:REF[c].v,src:null,t:new Date(),ref:true,d:REF[c].d}));
+const rsFr=r=>nf(r.v,4,'fr-FR')+' SEK ('+(r.ref?'cours de référence du '+dl(r.d,'fr-FR')+' (sources en direct indisponibles)':r.src+', '+r.t.toLocaleString('fr-FR'))+')';
+function upd(){const p=$('pack').value;$('pc').textContent=fmt(tot(p))+' (-'+PR[p][1]+P()+')';$('pv').textContent=fmt(PR[p][0])}
 function tog(){const v=$('pay').value;$('coinw').style.display=v==='Crypto-monnaie'?'block':'none';document.querySelectorAll('.opt').forEach(b=>{const s=b.dataset.v===v;b.classList.toggle('sel',s);b.setAttribute('aria-pressed',s)});upd()}
 function openM(p){clearInterval(tmr);tmr=null;ord=null;if(p)$('pack').value=p;$('f').style.display='block';$('pan').style.display='none';$('err').textContent='';tog();$('modal').classList.add('open');document.body.classList.add('lock')}
 function closeG(){$('guide').classList.remove('open')}
 function closeM(){closeG();$('modal').classList.remove('open');document.body.classList.remove('lock')}
-function openG(){if(!ord)return;const x=ADDR[ord.c],q=qty(tot(ord.p),ord.r);
-$('gbody').innerHTML=`<p>Achetez votre crypto par carte chez un partenaire : elle est envoyée directement à l'adresse de paiement de votre commande.</p><ol><li>Cliquez sur le bouton d'un partenaire : une fenêtre s'ouvre, gardez cette page ouverte.</li><li>Choisissez <b>${x.n}</b> et saisissez le montant à acheter : au moins <b>${nf(q,2)} ${x.s}</b>, plus une petite marge pour les frais.</li><li>Choisissez le paiement par carte bancaire.</li><li>Quand le service demande l'adresse de réception, collez l'adresse copiée sur cette page.</li><li>Créez un compte et vérifiez votre identité si le service le demande, puis payez par carte.</li><li>Une fois le paiement confirmé, revenez sur cette page : le bouton « Paiement effectué » apparaît sous la jauge après 3 minutes.</li></ol>`;$('guide').classList.add('open')}
+function openG(){if(!ord)return;const x=ADDR[ord.c],q=qty(tot(ord.p),ord.r);$('gbody').innerHTML=T('gb',{n:x.n,q:nf(q,2),s:x.s});$('guide').classList.add('open')}
 function startProg(){clearInterval(tmr);const t0=Date.now();
 const tick=()=>{const s=(Date.now()-t0)/1000,l=Math.max(0,Math.ceil(TOTAL-s));
 $('pf').style.width=Math.max(0,100-s/TOTAL*100)+'%';
-$('pt').textContent=l>0?'⏳ En attente de confirmation de votre paiement… '+Math.floor(l/60)+':'+String(l%60).padStart(2,'0')+' restantes':'⌛ Le délai de 30 minutes est écoulé. Si vous avez payé, cliquez ci-dessous.';
+$('pt').textContent=l>0?T('tw',{t:Math.floor(l/60)+':'+String(l%60).padStart(2,'0')}):T('te');
 if(s>=WAIT)$('done').style.display='block';
 if(l<=0)clearInterval(tmr)};
 tick();tmr=setInterval(tick,500)}
-function final(o,t,qs,rs,x){clearInterval(tmr);const pk=PK[o.p];
-$('pan').innerHTML=`<h2>✅ Paiement déclaré</h2><p>Merci ! Nous allons prendre votre transaction en compte et valider automatiquement l'opération dès que nous aurons assez de confirmations. Vous recevrez votre PDF par e-mail.</p><h3>Récapitulatif du paiement</h3><ul class='sum'><li><b>Pack :</b> ${esc(o.p)} (accès ${pk.d})</li><li><b>Montant :</b> ${fmt(t)} (réduction crypto de ${PR[o.p][1]} %)</li><li><b>Envoyé en :</b> ${x.n}, soit ${esc(qs)}</li><li><b>Cours utilisé :</b> ${esc(rs)}</li><li><b>Adresse de paiement :</b> ${x.a}</li><li><b>E-mail :</b> ${esc(o.em)}</li><li><b>Date :</b> ${new Date().toLocaleString('fr-FR')}</li></ul><h3>Ce que vous allez recevoir</h3><ul>${pk.l.map(i=>'<li>'+i+'</li>').join('')}</ul><p class='dur' style='margin-top:18px'>Vous n'avez pas reçu votre PDF dans les 24 h suivant votre paiement ? <a href='reclamation.html'>Faire une réclamation</a>.</p>`}
-function showPay(o){ord=o;const p=o.p,m=o.m,c=o.c,r=o.r,b=PR[p][0],d=PR[p][1];let h;
-if(m==='Crypto-monnaie'){const t=tot(p),x=ADDR[c],qs=nf(qty(t,r),2)+' '+x.s,rs=nf(r.v,4)+' SEK ('+r.src+')';
-const info=r.ref?`<p class='dur'>Les sources de cours en direct sont indisponibles : le montant est calculé au cours de référence du ${r.d} (1 ${x.s} = ${nf(r.v,4)} SEK). Il est enregistré avec votre commande.</p>`:`<p class='dur'>Calculé en direct : 1 ${x.s} = ${nf(r.v,4)} SEK (${r.src}, ${r.t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}). Ce montant est enregistré avec votre commande.</p>`;
-h=`<h2>Commande enregistrée</h2><p>Pack ${p} : ${fmt(t)} (prix ${fmt(b)}, réduction crypto de ${d} %).</p><p style='margin-bottom:2px'>Montant à envoyer :</p><div class='amt'>${qs}</div>${info}<p>Envoyez le paiement à l'adresse suivante :</p><div class='addr' id='addr'>${x.a}</div><button type='button' class='btn' id='cp'>Copier l'adresse</button><div id='prog'><div class='pbar'><i id='pf' style='width:100%'></i></div><p class='dur' id='pt'></p><button type='button' class='btn' id='done' style='display:none'>✅ Paiement effectué</button></div><div class='err' id='fin'></div><div class='buy' id='buy'><h3>Acheter avec votre carte</h3><div class='row'>${PART[c].map(q=>"<a class='part' href='"+q[1]+"'>"+q[0]+" ↗</a>").join('')}</div><p class='dur' style='margin-top:10px'>Ces services sont indépendants de ce site : vérifiez leurs frais et leurs conditions avant d'acheter.</p></div><div class='note'>💳 Pas de paiement direct par carte. Cliquez sur le lien du partenaire et collez cette adresse comme adresse de réception lors de l'achat. <a href='#' id='vs'>Voir les étapes</a></div>`;
-$('pan').innerHTML=h;$('f').style.display='none';$('pan').style.display='block';
-$('cp').onclick=()=>{const a=x.a,ok=()=>{$('cp').textContent='Adresse copiée ✓'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(ok,ok)}else{const q=document.createRange();q.selectNodeContents($('addr'));const s=window.getSelection();s.removeAllRanges();s.addRange(q);document.execCommand('copy');ok()}};
+function final(o,t,qs,rsD,x){clearInterval(tmr);const pk=PK[o.p];
+$('pan').innerHTML=T('fin',{p:PN(o.p),d:T(pk.d),t:fmt(t),r:PR[o.p][1]+P(),c:x.n,q:esc(qs),k:esc(rsD),a:x.a,e:esc(o.em),dt:new Date().toLocaleString(LOC()),l:pk.l.map(k=>'<li>'+T(k)+'</li>').join(''),u:'reclamation.html'+LQ()})}
+function showPay(o){ord=o;const p=o.p,m=o.m,c=o.c,r=o.r,b=PR[p][0],d=PR[p][1];
+if(m==='Crypto-monnaie'){const t=tot(p),x=ADDR[c],q=qty(t,r),qs=nf(q,2)+' '+x.s,qsF=nf(q,2,'fr-FR')+' '+x.s,rsD=nf(r.v,4)+' SEK ('+(r.ref?T('rsRef',{d:dl(r.d)}):r.src)+')',rsF=rsFr(r);
+const info="<p class='dur'>"+(r.ref?T('cr.ref',{d:dl(r.d),s:x.s,v:nf(r.v,4)}):T('cr.live',{s:x.s,v:nf(r.v,4),src:r.src,h:r.t.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}))+'</p>';
+$('pan').innerHTML=T('cr',{pp:T('cr.p',{p:PT(p),t:fmt(t),b:fmt(b),r:d+P()}),q:qs,info:info,a:x.a,cp:T('copy'),dn:T('done'),parts:PART[c].map(z=>"<a class='part' href='"+z[1]+"'>"+z[0]+" ↗</a>").join('')});
+$('f').style.display='none';$('pan').style.display='block';
+$('cp').onclick=()=>{const a=x.a,ok=()=>{$('cp').textContent=T('copied')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(ok,ok)}else{const q=document.createRange();q.selectNodeContents($('addr'));const s=window.getSelection();s.removeAllRanges();s.addRange(q);document.execCommand('copy');ok()}};
 $('vs').onclick=e=>{e.preventDefault();openG()};
 $('pan').querySelectorAll('.part').forEach(a=>a.onclick=e=>{const w=window.open(a.href,'pw','popup=yes,width=480,height=760');if(w){e.preventDefault();try{w.opener=null}catch(_){}}});
 startProg();
-$('done').onclick=()=>{const bt=$('done');bt.disabled=true;bt.textContent='Envoi…';$('fin').textContent='';
+$('done').onclick=()=>{const bt=$('done');bt.disabled=true;bt.textContent=T('sending');$('fin').textContent='';
 const fd=new FormData();fd.append('access_key',KEY);fd.append('from_name','Examen Permis de Conduire');fd.append('subject','PAIEMENT DECLARE - '+p+' - '+o.nm);
-[['pack',p],['prenom',o.pn],['nom',o.nm],['email',o.em],['paiement',m],['crypto',c],['montant_a_payer_sek',t],['montant_crypto',qs],['cours_sek',rs],['adresse_paiement',x.a],['message','Le client indique avoir effectué le paiement.']].forEach(k=>fd.append(k[0],k[1]));
-fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(z=>z.json()).then(j=>{if(!j.success)throw 0;final(o,t,qs,rs,x)}).catch(()=>{bt.disabled=false;bt.textContent='✅ Paiement effectué';$('fin').textContent="L'envoi a échoué. Réessayez dans un instant."})};
-}else{const vis=(p==='Coaching'||p==='Urgence')?`<p>Nous allons aussi vous contacter par téléphone ou par e-mail pour confirmer votre numéro WhatsApp, afin d'organiser votre visioconférence et d'échanger plus facilement.</p>`:'';
-$('pan').innerHTML=`<h2>Votre inscription</h2><h3>Merci !</h3><p>Merci ${esc(o.pn)} ${esc(o.nm)} ! Votre inscription est bien enregistrée.</p><p>Nous allons vous contacter par e-mail (<b>${esc(o.em)}</b>) pour vous communiquer les coordonnées bancaires et les instructions de virement. Pensez à vérifier vos courriers indésirables.</p><p>Une fois le virement effectué, vous recevrez votre PDF sous 24 h après la confirmation de votre paiement. Un virement instantané est confirmé aussitôt ; pour un virement classique, comptez 24 h en plus des délais bancaires.</p>${vis}<p>Si vous n'avez rien reçu passé ce délai, ouvrez l'onglet « Réclamation » : il se trouve dans le menu en haut de la page (icône ☰ sur mobile) et en bas de page. <a href='reclamation.html'>Faire une réclamation</a></p>`;$('f').style.display='none';$('pan').style.display='block'}}
+[['pack',p],['prenom',o.pn],['nom',o.nm],['email',o.em],['paiement',m],['crypto',c],['montant_a_payer_sek',t],['montant_crypto',qsF],['cours_sek',rsF],['adresse_paiement',x.a],['langue',lang],['message','Le client indique avoir effectué le paiement.']].forEach(k=>fd.append(k[0],k[1]));
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(z=>z.json()).then(j=>{if(!j.success)throw 0;final(o,t,qs,rsD,x)}).catch(()=>{bt.disabled=false;bt.textContent=T('done');$('fin').textContent=T('fail')})};
+}else{$('pan').innerHTML=T('bk',{n:esc(o.pn)+' '+esc(o.nm),e:esc(o.em),v:(p==='Coaching'||p==='Urgence')?T('bkv'):'',u:'reclamation.html'+LQ()});$('f').style.display='none';$('pan').style.display='block'}}
 document.querySelectorAll('[data-pack]').forEach(a=>a.onclick=e=>{e.preventDefault();openM(a.dataset.pack)});
 document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{$('pay').value=b.dataset.v;tog()});
 $('pack').onchange=upd;$('cl').onclick=closeM;$('gx').onclick=closeG;
@@ -208,15 +296,26 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('guide').class
 $('bg').onclick=()=>{const o=$('nav').classList.toggle('open');$('bg').setAttribute('aria-expanded',o)};
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{$('nav').classList.remove('open');$('bg').setAttribute('aria-expanded','false')}));
 $('f').onsubmit=e=>{e.preventDefault();const g=i=>$(i).value.trim();
-if(!g('pn')||!g('nm')||!g('em')){$('err').textContent='Veuillez renseigner prénom, nom et e-mail.';return}
-if(KEY==='VOTRE_CLE_ICI'){$('err').textContent="Le formulaire n'est pas encore configuré.";return}
+if(!g('pn')||!g('nm')||!g('em')){$('err').textContent=T('req');return}
+if(KEY==='VOTRE_CLE_ICI'){$('err').textContent=T('cfg');return}
 const m=g('pay'),c=g('coin'),p=g('pack'),cry=m==='Crypto-monnaie',btn=$('sb');
-$('err').textContent='';btn.disabled=true;btn.textContent=cry?'Calcul du montant…':'Envoi…';
+$('err').textContent='';btn.disabled=true;btn.textContent=cry?T('calc'):T('sending');
 (cry?getRate(c):Promise.resolve(null)).then(r=>{
 const fd=new FormData();fd.append('access_key',KEY);fd.append('from_name','Examen Permis de Conduire');fd.append('subject','Commande - '+p+' - '+g('nm'));
-fd.append('pack',p);fd.append('prenom',g('pn'));fd.append('nom',g('nm'));fd.append('email',g('em'));fd.append('telephone',g('tel')||'-');fd.append('date_examen',g('dt')||'-');fd.append('paiement',m);
+fd.append('pack',p);fd.append('prenom',g('pn'));fd.append('nom',g('nm'));fd.append('email',g('em'));fd.append('telephone',g('tel')||'-');fd.append('date_examen',g('dt')||'-');fd.append('paiement',m);fd.append('langue',lang);
 fd.append('crypto',cry?c:'-');fd.append('montant_a_payer_sek',cry?tot(p):PR[p][0]);
-fd.append('montant_crypto',cry?nf(qty(tot(p),r),2)+' '+ADDR[c].s:'-');fd.append('cours_sek',cry?nf(r.v,4)+' SEK ('+r.src+', '+r.t.toLocaleString('fr-FR')+')':'-');
+fd.append('montant_crypto',cry?nf(qty(tot(p),r),2,'fr-FR')+' '+ADDR[c].s:'-');fd.append('cours_sek',cry?rsFr(r):'-');
 return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(x=>x.json()).then(j=>{if(!j.success)throw 0;showPay({p:p,m:m,c:c,r:r,pn:g('pn'),nm:g('nm'),em:g('em')})})
-}).catch(()=>{$('err').textContent="L'envoi a échoué. Réessayez dans un instant."}).then(()=>{btn.disabled=false;btn.textContent='Envoyer la commande'})};
+}).catch(()=>{$('err').textContent=T('fail')}).then(()=>{btn.disabled=false;btn.textContent=T('send')})};
+function apply(l){lang=l;document.documentElement.lang=l;
+document.querySelectorAll('[data-i]').forEach(el=>{let s=l==='sv'?el._sv:D[el.dataset.i][LANGS[l].i-1];s=s.replace(/\{(\w+)\}/g,(m,k)=>el.dataset[k]!==undefined?el.dataset[k]:m);el.innerHTML=s});
+document.querySelectorAll('[data-ia]').forEach(el=>el.setAttribute('aria-label',T(el.dataset.ia)));
+document.title=T('title');document.querySelector('meta[name=description]').setAttribute('content',T('desc'));
+document.querySelectorAll('.cnt').forEach(e=>set(e,e._v===undefined?parseFloat(e.dataset.to):e._v));
+document.querySelectorAll('a[data-h]').forEach(a=>a.setAttribute('href',a.dataset.h+LQ()));
+document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+upd()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{apply(b.dataset.lang);try{localStorage.setItem('lang',b.dataset.lang)}catch(_){}history.replaceState(null,'',location.pathname+LQ()+location.hash)});
+let l0='sv';try{const q=new URLSearchParams(location.search).get('lang');if(q&&LANGS[q]){l0=q;localStorage.setItem('lang',q)}else{const s=localStorage.getItem('lang');if(s&&LANGS[s])l0=s}}catch(_){}
+apply(l0);
 </script></body></html>
