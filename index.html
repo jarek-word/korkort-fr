@@ -20,17 +20,19 @@ section{padding:52px 20px;max-width:1000px;margin:auto}
 .price{font-size:2rem;font-weight:800;color:var(--blue)}.dur{color:var(--muted);font-size:.9rem}
 .crypto{background:#e6f4ea;color:#1b5e32;border-radius:10px;padding:6px 10px;font-size:.88rem;margin:0 0 12px}
 .note{background:#e8f1f8;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0;font-size:.92rem}
-.warn{background:#fff7dc;border-left:4px solid #e0a800;padding:12px 16px;border-radius:0 12px 12px 0;font-size:.9rem;margin-top:16px}
+.warn{background:#fff7dc;border-left:4px solid #e0a800;padding:12px 16px;border-radius:0 12px 12px 0;font-size:.9rem;margin:16px 0}
 blockquote{border-left:4px solid var(--accent);margin:24px 0;padding:14px 18px;font-style:italic;background:#fff;border-radius:0 var(--r) var(--r) 0}
 form label{display:block;margin-top:14px;font-weight:600;font-size:.9rem}
 input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #c9d4e5;border-radius:12px;font-size:16px;font-family:inherit;margin-top:4px;background:#fff}textarea{min-height:110px}
-.modal{display:none;position:fixed;inset:0;background:rgba(11,37,69,.7);z-index:50;overflow-y:auto}.modal.open{display:block}
+.modal{display:none;position:fixed;inset:0;background:rgba(11,37,69,.7);z-index:50;overflow-y:auto}.modal.open{display:block}#guide{z-index:60}
 .box{background:#fff;max-width:540px;margin:24px auto;padding:28px;border-radius:20px;position:relative}.box h2{padding-right:44px;font-size:1.5rem}
 .x{position:absolute;right:10px;top:10px;width:44px;height:44px;font-size:1.8rem;cursor:pointer;background:none;border:0;color:var(--muted)}
+.addr{word-break:break-all;background:var(--bg);border:1.5px dashed #9fb3d1;border-radius:12px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;margin:8px 0 12px}
+#pan{display:none}#pan .btn{width:100%;text-align:center}
 footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;font-size:.85rem}footer a{color:#fff}
-.ok{display:none;background:#e6f4ea;border-left:4px solid #2a9d4f;padding:12px 16px;border-radius:0 12px 12px 0;margin-top:14px}.err{color:#c00;margin-top:8px}
+.err{color:#c00;margin-top:8px}
 @media(max-width:700px){.burger{display:block}header nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--blue);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;box-shadow:0 14px 24px rgba(0,0,0,.25)}header nav.open{display:flex}header nav a{padding:14px 4px;border-bottom:1px solid #ffffff22}header nav a.claim{border:0;border-radius:0;padding:14px 4px;font-weight:600}.box{margin:0;min-height:100%;border-radius:0}}</style></head><body>
-<header><b>Examen Permis de Conduire</b><button class="burger" id="bg" type="button" aria-label="Menu" aria-expanded="false">☰</button><nav id="nav"><a href="#accueil">Accueil</a><a href="#auteur">L'auteur</a><a href="#packs">Packs</a><a href="#paiement">Paiement</a><a class="claim" href="reclamation.html">Réclamation</a></nav></header>
+<header><b>Examen Permis de Conduire</b><button class="burger" id="bg" type="button" aria-label="Menu" aria-expanded="false">☰</button><nav id="nav"><a href="#accueil">Accueil</a><a href="#auteur">L'auteur</a><a href="#packs">Packs</a><a class="claim" href="reclamation.html">Réclamation</a></nav></header>
 
 <div id="accueil" class="hero"><h1>Réussissez votre examen du permis de conduire en Suède</h1>
 <p>Un document PDF de 95 questions pour préparer le körkort B, le teoriprov et le körprov, rédigé par Erik Johansson, ancien cadre de Trafikverket.</p>
@@ -42,7 +44,7 @@ footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;f
 <div class="card"><h3>Mis à jour chaque mois</h3><p>Un résumé des sujets à réviser, établi à partir des sources publiques de Trafikverket : changements de règles, actualités et programme officiel du teoriprov.</p></div>
 <div class="card"><h3>Facile à utiliser</h3><p>PDF à télécharger, imprimer ou lire sur téléphone.</p></div></div>
 <h2 style="margin-top:44px">Comment ça marche</h2>
-<ol><li>Choisissez un pack et cliquez sur Commander.</li><li>Remplissez le formulaire, puis effectuez le paiement.</li><li>Recevez votre PDF par e-mail.</li><li>Révisez avec les explications et les exercices.</li></ol></section>
+<ol><li>Choisissez un pack et cliquez sur Commander.</li><li>Remplissez le formulaire et choisissez votre mode de paiement : virement ou crypto-monnaie.</li><li>Effectuez le paiement avec les informations affichées.</li><li>Recevez votre PDF par e-mail dès réception du paiement.</li></ol></section>
 
 <section id="auteur"><h2>L'auteur : Erik Johansson</h2>
 <p>Erik Johansson est ancien cadre de Trafikverket, l'administration suédoise des transports, qui organise les examens du permis de conduire. Son expérience professionnelle lui a également permis de comprendre les difficultés rencontrées par les candidats, notamment dans leur préparation théorique, leur compréhension des règles et leur approche des examens.</p>
@@ -65,16 +67,11 @@ footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;f
 <div class="card"><h3>Pack Coaching</h3><div class="price">6 000 SEK</div><p class="crypto">En crypto : <b>5 100 SEK</b> (-15 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Communauté</li><li>Visioconférence</li></ul><a class="btn" href="#" data-pack="Coaching">Commander</a></div>
 <div class="card"><h3>Pack Urgence</h3><div class="price">7 000 SEK</div><p class="crypto">En crypto : <b>5 600 SEK</b> (-20 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Coaching</li><li>Assistance rapide</li></ul><a class="btn" href="#" data-pack="Urgence">Commander</a></div></div></section>
 
-<section id="paiement"><h2>Paiement</h2>
-<p>Après votre commande, les instructions de paiement (virement ou crypto-monnaie) vous sont envoyées par e-mail. Votre PDF vous est envoyé dès réception du paiement.</p>
-<div class="note">Paiement en crypto-monnaie : réduction de 5 % (Essentiel), 10 % (Communauté), 15 % (Coaching) ou 20 % (Urgence).</div>
-<div class="warn">Vérifiez toujours l'adresse ou l'IBAN avant de valider : une erreur de paiement en crypto-monnaie est irréversible. Sans nouvelles 24 heures après votre paiement, utilisez le <a href="reclamation.html">formulaire de réclamation</a>.</div></section>
-
 <footer><strong style="color:#fff">© Examen Permis de Conduire</strong> – Préparation au permis de conduire suédois<br><a href="reclamation.html">Réclamation</a></footer>
 
 <div class="modal" id="modal"><div class="box"><button class="x" id="cl" type="button" aria-label="Fermer">&times;</button>
-<h2>Votre commande</h2>
 <form id="f" novalidate>
+<h2>Votre commande</h2>
 <label>Pack<select id="pack"><option>Essentiel</option><option>Communauté</option><option>Coaching</option><option>Urgence</option></select></label>
 <label>Prénom<input id="pn" autocomplete="given-name" required></label>
 <label>Nom<input id="nm" autocomplete="family-name" required></label>
@@ -82,24 +79,52 @@ footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;f
 <label>Téléphone<input id="tel" type="tel" autocomplete="tel"></label>
 <label>Date d'examen prévue (si connue)<input id="dt" type="date"></label>
 <label>Mode de paiement<select id="pay"><option value="Crypto-monnaie">Crypto-monnaie (réduction de 5 à 20 %)</option><option value="Virement bancaire">Virement bancaire</option></select></label>
+<div id="coinw"><label>Crypto-monnaie<select id="coin"><option value="TRON">TRON (TRX)</option><option value="DOGE">Dogecoin (DOGE)</option></select></label></div>
 <div class="err" id="err"></div><button class="btn" type="submit" style="margin-top:18px;width:100%">Envoyer la commande</button></form>
-<div class="ok" id="ok">Merci ! Votre commande est enregistrée. Vous recevrez les instructions de paiement par e-mail.</div></div></div>
+<div id="pan"></div></div></div>
+
+<div class="modal" id="guide"><div class="box"><button class="x" id="gx" type="button" aria-label="Fermer">&times;</button>
+<h2>Acheter de la crypto par carte</h2>
+<p>Vous n'avez pas de crypto-monnaie ? Vous pouvez en acheter par carte bancaire en quelques minutes, puis l'envoyer à l'adresse indiquée sur votre commande.</p>
+<ol>
+<li>Choisissez un service d'achat de crypto par carte (voir ci-dessous).</li>
+<li>Créez un compte et vérifiez votre identité : c'est généralement demandé pour un achat par carte.</li>
+<li>Choisissez la crypto de votre commande (TRON ou Dogecoin) et le montant à acheter. Prévoyez un peu plus que le prix, pour couvrir les frais.</li>
+<li>Payez par carte bancaire.</li>
+<li>Envoyez ensuite la crypto à l'adresse de paiement de votre commande, sur le bon réseau. Copiez l'adresse avec le bouton prévu, sans la retaper.</li>
+</ol>
+<div class="warn">Une erreur d'adresse ou de réseau est irréversible. Faites d'abord un petit test si vous n'êtes pas sûr.</div>
+<div id="partners"></div></div></div>
 
 <script>
 const KEY='4f0dc39d-579b-4cdc-934d-4cde454ebf40';
+const ADDR={TRON:{n:'TRON (TRX)',r:'réseau TRON',a:'TU37EKvoRPUM7gwTuVn4WS7YHaPy2hDo85'},DOGE:{n:'Dogecoin (DOGE)',r:'réseau Dogecoin',a:'DNPukTMQghgy8ir5RUJSTKJ4FYT7TSt3KY'}};
+const PR={'Essentiel':[3000,5],'Communauté':[4500,10],'Coaching':[6000,15],'Urgence':[7000,20]};
 const $=i=>document.getElementById(i);
-function openM(p){if(p)$('pack').value=p;$('modal').classList.add('open');document.body.classList.add('lock')}
-function closeM(){$('modal').classList.remove('open');document.body.classList.remove('lock')}
+const fmt=n=>n.toLocaleString('fr-FR')+' SEK';
+function tog(){$('coinw').style.display=$('pay').value==='Crypto-monnaie'?'block':'none'}
+function openM(p){if(p)$('pack').value=p;$('f').style.display='block';$('pan').style.display='none';$('err').textContent='';tog();$('modal').classList.add('open');document.body.classList.add('lock')}
+function closeG(){$('guide').classList.remove('open')}
+function closeM(){closeG();$('modal').classList.remove('open');document.body.classList.remove('lock')}
+function showPay(p,m,c){const b=PR[p][0],d=PR[p][1];let h='<h2>Commande enregistrée</h2>';
+if(m==='Crypto-monnaie'){const t=Math.round(b*(100-d)/100),x=ADDR[c];
+h+='<p>Pack '+p+' : <b>'+fmt(t)+'</b> (prix '+fmt(b)+', réduction crypto de '+d+' %).</p><p>Envoyez l\'équivalent de ce montant en <b>'+x.n+'</b> à l\'adresse suivante (<b>'+x.r+' uniquement</b>) :</p><div class="addr" id="addr">'+x.a+'</div><button type="button" class="btn" id="cp">Copier l\'adresse</button><div class="warn">Vérifiez l\'adresse avant d\'envoyer : une erreur de paiement en crypto-monnaie est irréversible. Votre PDF vous est envoyé par e-mail dès réception du paiement.</div><p><a href="#" id="og">Je n\'ai pas de crypto : comment en acheter par carte</a></p>';
+}else{h+='<p>Pack '+p+' : <b>'+fmt(b)+'</b>.</p><p>Les coordonnées pour le virement bancaire vous sont envoyées par e-mail. Votre PDF vous est envoyé dès réception du paiement.</p>'}
+$('pan').innerHTML=h;$('f').style.display='none';$('pan').style.display='block';
+if(m==='Crypto-monnaie'){$('cp').onclick=()=>{const a=ADDR[c].a,ok=()=>{$('cp').textContent='Adresse copiée ✓'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(ok)}else{const r=document.createRange();r.selectNodeContents($('addr'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');ok()}};
+$('og').onclick=e=>{e.preventDefault();$('guide').classList.add('open')}}}
 document.querySelectorAll('[data-pack]').forEach(a=>a.onclick=e=>{e.preventDefault();openM(a.dataset.pack)});
-$('cl').onclick=closeM;
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+$('pay').onchange=tog;$('cl').onclick=closeM;$('gx').onclick=closeG;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('guide').classList.contains('open'))closeG();else closeM()}});
 $('bg').onclick=()=>{const o=$('nav').classList.toggle('open');$('bg').setAttribute('aria-expanded',o)};
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{$('nav').classList.remove('open');$('bg').setAttribute('aria-expanded','false')}));
 $('f').onsubmit=e=>{e.preventDefault();const g=i=>$(i).value.trim();
 if(!g('pn')||!g('nm')||!g('em')){$('err').textContent='Veuillez renseigner prénom, nom et e-mail.';return}
 if(KEY==='VOTRE_CLE_ICI'){$('err').textContent="Le formulaire n'est pas encore configuré.";return}
-const fd=new FormData();fd.append('access_key',KEY);fd.append('from_name','Examen Permis de Conduire');fd.append('subject','Commande - '+g('pack')+' - '+g('nm'));
-fd.append('pack',g('pack'));fd.append('prenom',g('pn'));fd.append('nom',g('nm'));fd.append('email',g('em'));fd.append('telephone',g('tel')||'-');fd.append('date_examen',g('dt')||'-');fd.append('paiement',g('pay'));
+const m=g('pay'),c=g('coin'),p=g('pack');
+const fd=new FormData();fd.append('access_key',KEY);fd.append('from_name','Examen Permis de Conduire');fd.append('subject','Commande - '+p+' - '+g('nm'));
+fd.append('pack',p);fd.append('prenom',g('pn'));fd.append('nom',g('nm'));fd.append('email',g('em'));fd.append('telephone',g('tel')||'-');fd.append('date_examen',g('dt')||'-');fd.append('paiement',m);
+fd.append('crypto',m==='Crypto-monnaie'?c:'-');fd.append('montant_a_payer_sek',m==='Crypto-monnaie'?Math.round(PR[p][0]*(100-PR[p][1])/100):PR[p][0]);
 $('err').textContent='';
-fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(r=>r.json()).then(j=>{if(!j.success)throw 0;$('f').style.display='none';$('ok').style.display='block'}).catch(()=>{$('err').textContent="L'envoi a échoué. Réessayez dans un instant."})};
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(r=>r.json()).then(j=>{if(!j.success)throw 0;showPay(p,m,c)}).catch(()=>{$('err').textContent="L'envoi a échoué. Réessayez dans un instant."})};
 </script></body></html>
