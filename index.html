@@ -4,15 +4,16 @@
 <title>Examen Permis de Conduire – Préparation au körkort suédois</title>
 <style>:root{--bg:#f4f7fb;--ink:#0b2545;--muted:#56657f;--accent:#fecc02;--blue:#006aa7;--line:#e1e8f2;--r:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg)}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg)}body.lock{overflow:hidden}
 h1,h2,h3{line-height:1.2;margin:0 0 .5em}h2{font-size:clamp(1.5rem,5vw,2rem)}p{margin:0 0 1em}a{color:var(--blue)}
 header{position:sticky;top:0;z-index:30;background:var(--blue);color:#fff;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-header b{font-size:1.1rem}header nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem}header nav a{color:#fff;text-decoration:none}
+header b{font-size:1.1rem}header nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem;align-items:center}header nav a{color:#fff;text-decoration:none}
+header nav a.claim{border:1.5px solid #ffffff99;border-radius:8px;padding:4px 12px;font-weight:600}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:#fff;font-size:1.8rem;cursor:pointer;line-height:1}
 section{padding:52px 20px;max-width:1000px;margin:auto}
 .hero{background:linear-gradient(135deg,#006aa7,#0b2545);color:#fff;text-align:center;padding:72px 20px}
 .hero h1{font-size:clamp(1.7rem,6vw,2.8rem);max-width:800px;margin:0 auto 16px}.hero p{max-width:640px;margin:0 auto 24px}
 .btn{display:inline-block;padding:13px 26px;border-radius:12px;background:var(--accent);color:#0b2545;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
-.banner{background:var(--accent);color:#0b2545;text-align:center;padding:12px 20px;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:20px}
 .card{background:#fff;padding:22px;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 4px 20px rgba(11,37,69,.07)}
 .price{font-size:2rem;font-weight:800;color:var(--blue)}.dur{color:var(--muted);font-size:.9rem}
@@ -22,10 +23,13 @@ blockquote{border-left:4px solid var(--accent);margin:24px 0;padding:14px 18px;f
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}td,th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}th{background:#e8f1f8}
 form label{display:block;margin-top:14px;font-weight:600;font-size:.9rem}
 input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #c9d4e5;border-radius:12px;font-size:16px;font-family:inherit;margin-top:4px;background:#fff}textarea{min-height:110px}
+.modal{display:none;position:fixed;inset:0;background:rgba(11,37,69,.7);z-index:50;overflow-y:auto}.modal.open{display:block}
+.box{background:#fff;max-width:540px;margin:24px auto;padding:28px;border-radius:20px;position:relative}.box h2{padding-right:44px;font-size:1.5rem}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;font-size:1.8rem;cursor:pointer;background:none;border:0;color:var(--muted)}
 footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;font-size:.85rem}footer a{color:#fff}
 .ok{display:none;background:#e6f4ea;border-left:4px solid #2a9d4f;padding:12px 16px;border-radius:0 12px 12px 0;margin-top:14px}.err{color:#c00;margin-top:8px}
-@media(max-width:700px){header nav{display:none}}</style></head><body>
-<header><b>Examen Permis de Conduire</b><nav><a href="#accueil">Accueil</a><a href="#auteur">L'auteur</a><a href="#examen">L'examen</a><a href="#packs">Packs</a><a href="#paiement">Paiement</a><a href="reclamation.html">Réclamation</a></nav></header>
+@media(max-width:700px){.burger{display:block}header nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--blue);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;box-shadow:0 14px 24px rgba(0,0,0,.25)}header nav.open{display:flex}header nav a{padding:14px 4px;border-bottom:1px solid #ffffff22}header nav a.claim{border:0;border-radius:0;padding:14px 4px;font-weight:600}.box{margin:0;min-height:100%;border-radius:0}}</style></head><body>
+<header><b>Examen Permis de Conduire</b><button class="burger" id="bg" type="button" aria-label="Menu" aria-expanded="false">☰</button><nav id="nav"><a href="#accueil">Accueil</a><a href="#auteur">L'auteur</a><a href="#examen">L'examen</a><a href="#packs">Packs</a><a href="#paiement">Paiement</a><a class="claim" href="reclamation.html">Réclamation</a></nav></header>
 
 <div id="accueil" class="hero"><h1>Réussissez votre examen du permis de conduire en Suède</h1>
 <p>Un guide en français pour comprendre le körkort B, le teoriprov et le körprov, rédigé par Erik Johansson, ancien cadre de Trafikverket.</p>
@@ -36,7 +40,7 @@ footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;f
 <div class="card"><h3>Mis à jour chaque mois</h3><p>Un résumé des sujets à réviser, établi à partir des sources publiques de Trafikverket : changements de règles, actualités et programme officiel du teoriprov.</p></div>
 <div class="card"><h3>En français</h3><p>PDF à télécharger, imprimer ou lire sur téléphone.</p></div></div>
 <h2 style="margin-top:44px">Comment ça marche</h2>
-<ol><li>Choisissez un pack et remplissez le formulaire de commande.</li><li>Effectuez le paiement.</li><li>Recevez votre PDF par e-mail.</li><li>Révisez avec les explications et les exercices.</li></ol></section>
+<ol><li>Choisissez un pack et cliquez sur Commander.</li><li>Remplissez le formulaire, puis effectuez le paiement.</li><li>Recevez votre PDF par e-mail.</li><li>Révisez avec les explications et les exercices.</li></ol></section>
 
 <section id="auteur"><h2>L'auteur : Erik Johansson</h2>
 <p>Erik Johansson est ancien cadre de Trafikverket, l'administration suédoise des transports, qui organise les examens du permis de conduire. Son expérience professionnelle lui a également permis de comprendre les difficultés rencontrées par les candidats, notamment dans leur préparation théorique, leur compréhension des règles et leur approche des examens.</p>
@@ -60,12 +64,19 @@ footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;f
 <section id="packs"><h2>Les packs de préparation</h2>
 <p>Le pack Essentiel donne accès aux PDF pendant 1 mois. Les trois autres packs donnent accès pendant 2 mois.</p>
 <div class="grid">
-<div class="card"><h3>Pack Essentiel</h3><div class="price">3 000 SEK</div><p class="dur">Accès 1 mois</p><ul><li>PDF du mois</li><li>Réponses commentées</li><li>Fiche des erreurs fréquentes</li><li>Mini-test d'autoévaluation</li></ul><a class="btn" href="#commande">Commander</a></div>
-<div class="card"><h3>Pack Communauté</h3><div class="price">4 500 SEK</div><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Essentiel</li><li>Mise à jour du mois suivant</li><li>Accès au groupe de candidats</li></ul><a class="btn" href="#commande">Commander</a></div>
-<div class="card"><h3>Pack Coaching</h3><div class="price">6 000 SEK</div><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Communauté</li><li>Visioconférence</li></ul><a class="btn" href="#commande">Commander</a></div>
-<div class="card"><h3>Pack Urgence</h3><div class="price">7 000 SEK</div><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Coaching</li><li>Assistance rapide</li></ul><a class="btn" href="#commande">Commander</a></div></div></section>
+<div class="card"><h3>Pack Essentiel</h3><div class="price">3 000 SEK</div><p class="dur">Accès 1 mois</p><ul><li>PDF du mois</li><li>Réponses commentées</li><li>Fiche des erreurs fréquentes</li><li>Mini-test d'autoévaluation</li></ul><a class="btn" href="#" data-pack="Essentiel">Commander</a></div>
+<div class="card"><h3>Pack Communauté</h3><div class="price">4 500 SEK</div><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Essentiel</li><li>Mise à jour du mois suivant</li><li>Accès au groupe de candidats</li></ul><a class="btn" href="#" data-pack="Communauté">Commander</a></div>
+<div class="card"><h3>Pack Coaching</h3><div class="price">6 000 SEK</div><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Communauté</li><li>Visioconférence</li></ul><a class="btn" href="#" data-pack="Coaching">Commander</a></div>
+<div class="card"><h3>Pack Urgence</h3><div class="price">7 000 SEK</div><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Coaching</li><li>Assistance rapide</li></ul><a class="btn" href="#" data-pack="Urgence">Commander</a></div></div></section>
 
-<section id="commande"><h2>Votre commande</h2>
+<section id="paiement"><h2>Paiement</h2>
+<p>Après votre commande, les instructions de paiement (virement ou crypto-monnaie) vous sont envoyées par e-mail. Votre PDF vous est envoyé dès réception du paiement.</p>
+<div class="warn">Vérifiez toujours l'adresse ou l'IBAN avant de valider : une erreur de paiement en crypto-monnaie est irréversible. Sans nouvelles 24 heures après votre paiement, utilisez le <a href="reclamation.html">formulaire de réclamation</a>.</div></section>
+
+<footer><strong style="color:#fff">© Examen Permis de Conduire</strong> – Préparation au permis de conduire suédois<br><a href="reclamation.html">Réclamation</a></footer>
+
+<div class="modal" id="modal"><div class="box"><button class="x" id="cl" type="button" aria-label="Fermer">&times;</button>
+<h2>Votre commande</h2>
 <form id="f" novalidate>
 <label>Pack<select id="pack"><option>Essentiel</option><option>Communauté</option><option>Coaching</option><option>Urgence</option></select></label>
 <label>Prénom<input id="pn" autocomplete="given-name" required></label>
@@ -75,16 +86,18 @@ footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;f
 <label>Date d'examen prévue (si connue)<input id="dt" type="date"></label>
 <label>Mode de paiement<select id="pay"><option>Crypto-monnaie</option><option>Virement bancaire</option></select></label>
 <div class="err" id="err"></div><button class="btn" type="submit" style="margin-top:18px;width:100%">Envoyer la commande</button></form>
-<div class="ok" id="ok">Merci ! Votre commande est enregistrée. Vous recevrez les instructions de paiement par e-mail.</div></section>
+<div class="ok" id="ok">Merci ! Votre commande est enregistrée. Vous recevrez les instructions de paiement par e-mail.</div></div></div>
 
-<section id="paiement"><h2>Paiement</h2>
-<p>Après votre commande, les instructions de paiement (virement ou crypto-monnaie) vous sont envoyées par e-mail. Votre PDF vous est envoyé dès réception du paiement.</p>
-<div class="warn">Vérifiez toujours l'adresse ou l'IBAN avant de valider : une erreur de paiement en crypto-monnaie est irréversible. Sans nouvelles 24 heures après votre paiement, utilisez le <a href="reclamation.html">formulaire de réclamation</a>.</div></section>
-
-<footer><strong style="color:#fff">© Examen Permis de Conduire</strong> – Préparation au permis de conduire suédois<br><a href="reclamation.html">Réclamation</a></footer>
 <script>
 const KEY='VOTRE_CLE_ICI';
 const $=i=>document.getElementById(i);
+function openM(p){if(p)$('pack').value=p;$('modal').classList.add('open');document.body.classList.add('lock')}
+function closeM(){$('modal').classList.remove('open');document.body.classList.remove('lock')}
+document.querySelectorAll('[data-pack]').forEach(a=>a.onclick=e=>{e.preventDefault();openM(a.dataset.pack)});
+$('cl').onclick=closeM;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+$('bg').onclick=()=>{const o=$('nav').classList.toggle('open');$('bg').setAttribute('aria-expanded',o)};
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{$('nav').classList.remove('open');$('bg').setAttribute('aria-expanded','false')}));
 $('f').onsubmit=e=>{e.preventDefault();const g=i=>$(i).value.trim();
 if(!g('pn')||!g('nm')||!g('em')){$('err').textContent='Veuillez renseigner prénom, nom et e-mail.';return}
 if(KEY==='VOTRE_CLE_ICI'){$('err').textContent="Le formulaire n'est pas encore configuré.";return}
