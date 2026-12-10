@@ -100,6 +100,7 @@ footer{background:var(--ink);color:#b9c6dc;text-align:center;padding:30px 20px;f
 <script>
 const KEY='4f0dc39d-579b-4cdc-934d-4cde454ebf40';
 const ADDR={TRON:{n:'TRON (TRX)',s:'TRX',r:'réseau TRON',a:'TU37EKvoRPUM7gwTuVn4WS7YHaPy2hDo85'},DOGE:{n:'Dogecoin (DOGE)',s:'DOGE',r:'réseau Dogecoin',a:'DNPukTMQghgy8ir5RUJSTKJ4FYT7TSt3KY'}};
+const REF={TRON:{v:3.11,d:'26 novembre 2026'},DOGE:{v:0.5777,d:'26 novembre 2026'}};
 const PR={'Essentiel':[3000,5],'Communauté':[4500,10],'Coaching':[6000,15],'Urgence':[7000,20]};
 const $=i=>document.getElementById(i);
 const fmt=n=>n.toLocaleString('fr-FR')+' SEK';
@@ -108,8 +109,10 @@ const tot=p=>Math.round(PR[p][0]*(100-PR[p][1])/100);
 const qty=(t,r)=>Math.ceil(t/r.v*100)/100;
 const tf=u=>{const ac=new AbortController(),id=setTimeout(()=>ac.abort(),6000);return fetch(u,{signal:ac.signal}).then(r=>{clearTimeout(id);if(!r.ok)throw 0;return r.json()})};
 const cg=()=>tf('https://api.coingecko.com/api/v3/simple/price?ids=tron,dogecoin&vs_currencies=sek').then(j=>({TRON:j.tron.sek,DOGE:j.dogecoin.sek,src:'CoinGecko'}));
-const bn=()=>Promise.all([tf('https://data-api.binance.vision/api/v3/ticker/price?symbols=%5B%22TRXUSDT%22%2C%22DOGEUSDT%22%5D'),tf('https://api.frankfurter.dev/v1/latest?base=USD&symbols=SEK')]).then(a=>{const o={};a[0].forEach(x=>o[x.symbol]=parseFloat(x.price));const s=a[1].rates.SEK;return{TRON:o.TRXUSDT*s,DOGE:o.DOGEUSDT*s,src:'Binance + Frankfurter'}});
-const getRate=c=>cg().catch(bn).then(o=>{const v=o[c];if(!(v>0))throw 0;return{v:v,src:o.src,t:new Date()}});
+const bq=(q,fx,src)=>Promise.all([tf('https://data-api.binance.vision/api/v3/ticker/price?symbols=%5B%22TRX'+q+'%22%2C%22DOGE'+q+'%22%5D'),tf('https://api.frankfurter.dev/v1/latest?base='+fx+'&symbols=SEK')]).then(a=>{const o={};a[0].forEach(x=>o[x.symbol]=parseFloat(x.price));const s=a[1].rates.SEK;return{TRON:o['TRX'+q]*s,DOGE:o['DOGE'+q]*s,src:src}});
+const be=()=>bq('EUR','EUR','Binance (EUR) + Frankfurter');
+const bn=()=>bq('USDT','USD','Binance (USDT) + Frankfurter');
+const getRate=c=>cg().catch(be).catch(bn).then(o=>{const v=o[c];if(!(v>0))throw 0;return{v:v,src:o.src,t:new Date()}}).catch(()=>({v:REF[c].v,src:'cours de référence du '+REF[c].d+' (sources en direct indisponibles)',t:new Date(),ref:true,d:REF[c].d}));
 function tog(){$('coinw').style.display=$('pay').value==='Crypto-monnaie'?'block':'none'}
 function openM(p){if(p)$('pack').value=p;$('f').style.display='block';$('pan').style.display='none';$('err').textContent='';tog();$('modal').classList.add('open');document.body.classList.add('lock')}
 function closeG(){$('guide').classList.remove('open')}
@@ -117,8 +120,9 @@ function closeM(){closeG();$('modal').classList.remove('open');document.body.cla
 function showPay(p,m,c,r){const b=PR[p][0],d=PR[p][1];let h='<h2>Commande enregistrée</h2>';
 if(m==='Crypto-monnaie'){const t=tot(p),x=ADDR[c];
 h+='<p>Pack '+p+' : '+fmt(t)+' (prix '+fmt(b)+', réduction crypto de '+d+' %).</p>';
-if(r){h+='<p style="margin-bottom:2px">Montant à envoyer :</p><div class="amt">'+nf(qty(t,r),2)+' '+x.s+'</div><p class="dur">Calculé en direct : 1 '+x.s+' = '+nf(r.v,4)+' SEK ('+r.src+', '+r.t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'). Ce montant est enregistré avec votre commande.</p>'}
-else{h+='<p>Le cours n\'a pas pu être récupéré : envoyez l\'équivalent de <b>'+fmt(t)+'</b> en '+x.n+' au cours du moment.</p>'}
+h+='<p style="margin-bottom:2px">Montant à envoyer :</p><div class="amt">'+nf(qty(t,r),2)+' '+x.s+'</div>';
+if(r.ref){h+='<p class="dur">Les sources de cours en direct sont indisponibles : le montant est calculé au cours de référence du '+r.d+' (1 '+x.s+' = '+nf(r.v,4)+' SEK). Il est enregistré avec votre commande.</p>'}
+else{h+='<p class="dur">Calculé en direct : 1 '+x.s+' = '+nf(r.v,4)+' SEK ('+r.src+', '+r.t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'). Ce montant est enregistré avec votre commande.</p>'}
 h+='<p>Envoyez le paiement à l\'adresse suivante (<b>'+x.r+' uniquement</b>) :</p><div class="addr" id="addr">'+x.a+'</div><button type="button" class="btn" id="cp">Copier l\'adresse</button><div class="warn">Vérifiez l\'adresse avant d\'envoyer : une erreur de paiement en crypto-monnaie est irréversible. Votre PDF vous est envoyé par e-mail dès réception du paiement.</div><p><a href="#" id="og">Je n\'ai pas de crypto : comment en acheter par carte</a></p>';
 }else{h+='<p>Pack '+p+' : <b>'+fmt(b)+'</b>.</p><p>Les coordonnées pour le virement bancaire vous sont envoyées par e-mail. Votre PDF vous est envoyé dès réception du paiement.</p>'}
 $('pan').innerHTML=h;$('f').style.display='none';$('pan').style.display='block';
@@ -134,11 +138,11 @@ if(!g('pn')||!g('nm')||!g('em')){$('err').textContent='Veuillez renseigner prén
 if(KEY==='VOTRE_CLE_ICI'){$('err').textContent="Le formulaire n'est pas encore configuré.";return}
 const m=g('pay'),c=g('coin'),p=g('pack'),cry=m==='Crypto-monnaie',btn=$('sb');
 $('err').textContent='';btn.disabled=true;btn.textContent=cry?'Calcul du montant…':'Envoi…';
-(cry?getRate(c).catch(()=>null):Promise.resolve(null)).then(r=>{
+(cry?getRate(c):Promise.resolve(null)).then(r=>{
 const fd=new FormData();fd.append('access_key',KEY);fd.append('from_name','Examen Permis de Conduire');fd.append('subject','Commande - '+p+' - '+g('nm'));
 fd.append('pack',p);fd.append('prenom',g('pn'));fd.append('nom',g('nm'));fd.append('email',g('em'));fd.append('telephone',g('tel')||'-');fd.append('date_examen',g('dt')||'-');fd.append('paiement',m);
 fd.append('crypto',cry?c:'-');fd.append('montant_a_payer_sek',cry?tot(p):PR[p][0]);
-fd.append('montant_crypto',cry&&r?nf(qty(tot(p),r),2)+' '+ADDR[c].s:'-');fd.append('cours_sek',cry&&r?nf(r.v,4)+' SEK ('+r.src+', '+r.t.toLocaleString('fr-FR')+')':'-');
+fd.append('montant_crypto',cry?nf(qty(tot(p),r),2)+' '+ADDR[c].s:'-');fd.append('cours_sek',cry?nf(r.v,4)+' SEK ('+r.src+', '+r.t.toLocaleString('fr-FR')+')':'-');
 return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(x=>x.json()).then(j=>{if(!j.success)throw 0;showPay(p,m,c,r)})
 }).catch(()=>{$('err').textContent="L'envoi a échoué. Réessayez dans un instant."}).then(()=>{btn.disabled=false;btn.textContent='Envoyer la commande'})};
 </script></body></html>
