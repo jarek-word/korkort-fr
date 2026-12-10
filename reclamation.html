@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f3a">
-<title>Réclamation – Examen Permis de Conduire</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f3a">
+<title>Reklamation – Körkortsprov</title>
 <style>:root{--bg:#f6f7f9;--ink:#14213d;--muted:#5b6678;--navy:#0b1f3a;--blue:#1e4fa3;--gold:#b8903a;--line:#e3e7ee;--serif:Georgia,'Iowan Old Style','Times New Roman',serif}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.7;color:var(--ink);background:var(--bg);min-height:100vh}
-header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);height:64px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}header b{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--navy)}header a{color:var(--navy);text-decoration:none;border:1px solid var(--navy);border-radius:8px;padding:6px 14px;font-weight:600;font-size:.92rem;transition:background .2s,color .2s}header a:hover{background:var(--navy);color:#fff}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);height:64px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}header b{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--navy)}.hr{display:flex;align-items:center;gap:10px}header a{color:var(--navy);text-decoration:none;border:1px solid var(--navy);border-radius:8px;padding:6px 14px;font-weight:600;font-size:.92rem;transition:background .2s,color .2s}header a:hover{background:var(--navy);color:#fff}
+.lang{display:flex;gap:4px}.lang button{border:1px solid #cbd3df;background:#fff;color:var(--ink);border-radius:6px;padding:4px 9px;font:600 .8rem inherit;font-family:inherit;cursor:pointer}.lang button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 main{max-width:560px;margin:32px auto;background:#fff;border:1px solid var(--line);padding:30px;border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 12px 32px rgba(16,24,40,.06)}
 h1{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.3;margin:0 0 .5em;color:var(--navy)}h1::after{content:"";display:block;width:48px;height:3px;background:var(--gold);margin-top:10px}
 main p{color:var(--muted)}
@@ -12,34 +13,72 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px so
 input[type=file]{padding:10px}
 .btn{display:block;padding:13px 28px;border-radius:8px;background:var(--navy);color:#fff;font-weight:600;border:0;cursor:pointer;font-size:1rem;font-family:inherit;box-shadow:0 1px 2px rgba(16,24,40,.15);transition:background .2s,box-shadow .2s}.btn:hover{background:var(--blue);box-shadow:0 4px 14px rgba(30,79,163,.3)}.btn:disabled{opacity:.6;cursor:wait}
 .ok{display:none;background:#eef7f1;border:1px solid #cfe8d8;border-left:4px solid #1f8a4c;color:#1f6b3f;padding:12px 16px;border-radius:0 8px 8px 0;margin-top:14px}.err{color:#b42318;margin-top:8px}</style></head><body>
-<header><b>Examen Permis de Conduire</b><a href="index.html">← Page d'accueil</a></header>
-<main><h1>Réclamation : je n'ai pas reçu mon PDF</h1>
-<p>Utilisez ce formulaire si vous n'avez rien reçu 24 h après votre paiement. Reprenez les informations de votre commande et ajoutez des captures d'écran du paiement.</p>
+<header><b data-i="brand">Körkortsprov</b><div class="hr"><div class="lang"><button type="button" data-lang="sv" class="on">SV</button><button type="button" data-lang="en">EN</button></div><a href="index.html" data-h="index.html" data-i="back">← Till startsidan</a></div></header>
+<main><h1 data-i="h1">Reklamation: jag har inte fått min PDF</h1>
+<p data-i="intro">Använd det här formuläret om du inte har fått något 24 timmar efter din betalning. Fyll i uppgifterna från din beställning och bifoga skärmdumpar av betalningen.</p>
 <form id="f" novalidate>
-<label>Nom complet (comme dans la commande)<input id="n" autocomplete="name" required></label>
-<label>E-mail utilisé pour la commande<input id="e" type="email" autocomplete="email" required></label>
-<label>Téléphone<input id="t" type="tel" autocomplete="tel"></label>
-<label>Pack<select id="p"><option>Essentiel</option><option>Communauté</option><option>Coaching</option><option>Urgence</option></select></label>
-<label>Mode de paiement<select id="m"><option>Crypto-monnaie</option><option>Virement bancaire</option></select></label>
-<label>Date du paiement<input id="d" type="date"></label>
-<label>Montant envoyé (ex. 120 SEK)<input id="a"></label>
-<label>Identifiant ou hash de la transaction (facultatif)<input id="x"></label>
-<label>Message<textarea id="g" required></textarea></label>
-<label>Captures d'écran du paiement (3 images max, 5 Mo chacune)<input id="fl" type="file" accept="image/*" multiple></label>
-<div class="err" id="err"></div><button class="btn" type="submit" style="margin-top:18px;width:100%">Envoyer la réclamation</button></form>
+<label><span data-i="l.n">Fullständigt namn (som i beställningen)</span><input id="n" autocomplete="name" required></label>
+<label><span data-i="l.e">E-post som användes för beställningen</span><input id="e" type="email" autocomplete="email" required></label>
+<label><span data-i="l.t">Telefon</span><input id="t" type="tel" autocomplete="tel"></label>
+<label><span data-i="l.p">Paket</span><select id="p"><option value="Essentiel" data-i="n.e">Grund</option><option value="Communauté" data-i="n.c">Community</option><option value="Coaching" data-i="n.co">Coaching</option><option value="Urgence" data-i="n.u">Akut</option></select></label>
+<label><span data-i="l.m">Betalsätt</span><select id="m"><option value="Crypto-monnaie" data-i="pm.c">Kryptovaluta</option><option value="Virement bancaire" data-i="pm.v">Banköverföring</option></select></label>
+<label><span data-i="l.d">Betalningsdatum</span><input id="d" type="date"></label>
+<label><span data-i="l.a">Skickat belopp (t.ex. 120 SEK)</span><input id="a"></label>
+<label><span data-i="l.x">Transaktions-ID eller hash (valfritt)</span><input id="x"></label>
+<label><span data-i="l.g">Meddelande</span><textarea id="g" required></textarea></label>
+<label><span data-i="l.f">Skärmdumpar av betalningen (max 3 bilder, 5 MB vardera)</span><input id="fl" type="file" accept="image/*" multiple></label>
+<div class="err" id="err"></div><button class="btn" type="submit" style="margin-top:18px;width:100%" data-i="send">Skicka reklamationen</button></form>
 <div class="ok" id="ok"></div></main>
 <script>
+const LANGS={sv:{i:0},en:{i:1},fr:{i:2}};
+let lang='sv';const SVK={};
+document.querySelectorAll('[data-i]').forEach(el=>{el._sv=el.innerHTML;if(!(el.dataset.i in SVK))SVK[el.dataset.i]=el.innerHTML});
+const S={
+title:['Reklamation – Körkortsprov','Complaint – Driving Licence Exam','Réclamation – Examen Permis de Conduire'],
+req:['Fyll i ditt namn, din e-post och ditt meddelande.','Please enter your name, your email and your message.','Veuillez renseigner votre nom, votre e-mail et votre message.'],
+cfg:['Formuläret är inte konfigurerat än.','The form is not configured yet.',"Le formulaire n'est pas encore configuré."],
+imgs:['Max 3 bilder, 5 MB vardera.','3 images maximum, 5 MB each.','3 images maximum, 5 Mo chacune.'],
+ok1:['Din reklamation har skickats. Vi svarar dig via e-post.','Your complaint has been sent. We will reply to you by email.','Votre réclamation a bien été envoyée. Nous vous répondrons par e-mail.'],
+ok2:['Din reklamation har skickats, men skärmdumparna kunde inte bifogas. Svara på vårt e-postmeddelande och bifoga dem.','Your complaint has been sent, but the screenshots could not be attached. Reply to our email and add them.',"Votre réclamation a été envoyée, mais les captures n'ont pas pu être jointes. Répondez à notre e-mail en les ajoutant."],
+fail:['Det gick inte att skicka formuläret. Försök igen om en stund.','The form could not be sent. Please try again in a moment.',"L'envoi du formulaire a échoué. Réessayez dans un instant."]
+};
+const D={
+brand:['Driving Licence Exam','Examen Permis de Conduire'],
+back:['← Home',"← Page d'accueil"],
+h1:['Complaint: I have not received my PDF',"Réclamation : je n'ai pas reçu mon PDF"],
+intro:['Use this form if you have received nothing 24 h after your payment. Repeat the details of your order and add screenshots of the payment.',"Utilisez ce formulaire si vous n'avez rien reçu 24 h après votre paiement. Reprenez les informations de votre commande et ajoutez des captures d'écran du paiement."],
+'l.n':['Full name (as in the order)','Nom complet (comme dans la commande)'],
+'l.e':['Email used for the order','E-mail utilisé pour la commande'],
+'l.t':['Phone','Téléphone'],'l.p':['Pack','Pack'],'l.m':['Payment method','Mode de paiement'],
+'l.d':['Payment date','Date du paiement'],'l.a':['Amount sent (e.g. 120 SEK)','Montant envoyé (ex. 120 SEK)'],
+'l.x':['Transaction ID or hash (optional)','Identifiant ou hash de la transaction (facultatif)'],
+'l.g':['Message','Message'],
+'l.f':['Payment screenshots (3 images max, 5 MB each)',"Captures d'écran du paiement (3 images max, 5 Mo chacune)"],
+'n.e':['Essential','Essentiel'],'n.c':['Community','Communauté'],'n.co':['Coaching','Coaching'],'n.u':['Urgent','Urgence'],
+'pm.c':['Cryptocurrency','Crypto-monnaie'],'pm.v':['Bank transfer','Virement bancaire'],
+send:['Send the complaint','Envoyer la réclamation']
+};
+const T=k=>{const i=LANGS[lang].i;const s=S[k]?S[k][i]:(i===0?SVK[k]:D[k][i-1]);return s===undefined?k:s};
+const LQ=()=>lang==='sv'?'':'?lang='+lang;
+function apply(l){lang=l;document.documentElement.lang=l;
+document.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=l==='sv'?el._sv:D[el.dataset.i][LANGS[l].i-1]});
+document.title=T('title');
+document.querySelectorAll('a[data-h]').forEach(a=>a.setAttribute('href',a.dataset.h+LQ()));
+document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l))}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{apply(b.dataset.lang);try{localStorage.setItem('lang',b.dataset.lang)}catch(_){}history.replaceState(null,'',location.pathname+LQ())});
+let l0='sv';try{const q=new URLSearchParams(location.search).get('lang');if(q&&LANGS[q]){l0=q;localStorage.setItem('lang',q)}else{const s=localStorage.getItem('lang');if(s&&LANGS[s])l0=s}}catch(_){}
 const KEY='4f0dc39d-579b-4cdc-934d-4cde454ebf40';
 const $=i=>document.getElementById(i);
 function post(fd){return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:fd}).then(r=>r.json()).then(j=>{if(!j.success)throw new Error('send');return j})}
 $('f').onsubmit=ev=>{ev.preventDefault();const g=i=>$(i).value.trim();
-if(!g('n')||!g('e')||!g('g')){$('err').textContent='Veuillez renseigner votre nom, votre e-mail et votre message.';return}
-if(KEY==='VOTRE_CLE_ICI'){$('err').textContent="Le formulaire n'est pas encore configuré.";return}
+if(!g('n')||!g('e')||!g('g')){$('err').textContent=T('req');return}
+if(KEY==='VOTRE_CLE_ICI'){$('err').textContent=T('cfg');return}
 const fl=Array.from($('fl').files);
-if(fl.length>3||fl.some(f=>f.size>5242880||f.type.indexOf('image/')!==0)){$('err').textContent='3 images maximum, 5 Mo chacune.';return}
-const d={name:g('n'),email:g('e'),telephone:g('t')||'-',pack:g('p'),paiement:g('m'),date_paiement:g('d')||'-',montant_envoye:g('a')||'-',reference_transaction:g('x')||'-',message:g('g')};
+if(fl.length>3||fl.some(f=>f.size>5242880||f.type.indexOf('image/')!==0)){$('err').textContent=T('imgs');return}
+const d={name:g('n'),email:g('e'),telephone:g('t')||'-',pack:g('p'),paiement:g('m'),date_paiement:g('d')||'-',montant_envoye:g('a')||'-',reference_transaction:g('x')||'-',message:g('g'),langue:lang};
 const mk=files=>{const fd=new FormData();fd.append('access_key',KEY);fd.append('from_name','Examen Permis de Conduire');fd.append('subject','Reclamation - '+d.name+' - '+d.email);Object.keys(d).forEach(k=>fd.append(k,d[k]));files.forEach(f=>fd.append('attachment',f));return fd};
 const btn=$('f').querySelector('button');btn.disabled=true;$('err').textContent='';
 const run=fl.length?post(mk(fl)).then(()=>true).catch(()=>{d.captures_non_transmises=fl.map(f=>f.name).join(', ');return post(mk([])).then(()=>false)}):post(mk([])).then(()=>true);
-run.then(ok=>{btn.disabled=false;$('f').style.display='none';$('ok').style.display='block';$('ok').textContent=ok?'Votre réclamation a bien été envoyée. Nous vous répondrons par e-mail.':"Votre réclamation a été envoyée, mais les captures n'ont pas pu être jointes. Répondez à notre e-mail en les ajoutant."}).catch(()=>{btn.disabled=false;$('err').textContent="L'envoi du formulaire a échoué. Réessayez dans un instant."})};
+run.then(ok=>{btn.disabled=false;$('f').style.display='none';$('ok').style.display='block';$('ok').textContent=ok?T('ok1'):T('ok2')}).catch(()=>{btn.disabled=false;$('err').textContent=T('fail')})};
+apply(l0);
 </script></body></html>
