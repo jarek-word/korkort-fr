@@ -22,8 +22,12 @@ section{padding:52px 20px;max-width:1000px;margin:auto}
 .crypto{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;border-radius:10px;padding:6px 10px;font-size:.88rem;margin:0 0 12px}
 .note{background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.25);border-left:4px solid var(--c1);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0;font-size:.92rem;color:#d6f7ff}
 blockquote{border-left:4px solid var(--c2);margin:24px 0;padding:14px 18px;font-style:italic;background:var(--glass);color:#d6dcf7;border-radius:0 var(--r) var(--r) 0}
-form label{display:block;margin-top:14px;font-weight:600;font-size:.9rem;color:#cfd6f5}
+form label,.lbl{display:block;margin:14px 0 0;font-weight:600;font-size:.9rem;color:#cfd6f5}
 input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;margin-top:4px;background:rgba(255,255,255,.06);color:var(--ink);transition:border-color .2s,box-shadow .2s}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--c1);box-shadow:0 0 0 3px rgba(34,211,238,.2)}option{background:#0b1230;color:#e8ecff}textarea{min-height:110px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.opt{display:flex;flex-direction:column;gap:4px;text-align:left;font-family:inherit;font-size:.95rem;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}.opt:hover{border-color:rgba(34,211,238,.5)}
+.opt.sel{border-color:var(--c1);background:rgba(34,211,238,.1);box-shadow:0 0 22px rgba(34,211,238,.3)}
+.opt .tag{font-size:.72rem;font-weight:700;color:#6ee7b7}.opt .tag.slow{color:var(--muted)}.opt .op{font-weight:800;color:#a5f3fc}.opt small{color:var(--muted);font-size:.78rem;line-height:1.35}
 .modal{display:none;position:fixed;inset:0;background:rgba(2,4,14,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:50;overflow-y:auto}.modal.open{display:block}#guide{z-index:60}
 .box{background:linear-gradient(180deg,#0e1638,#0a1030);color:var(--ink);border:1px solid rgba(139,92,246,.4);box-shadow:0 0 70px rgba(139,92,246,.28);max-width:540px;margin:24px auto;padding:28px;border-radius:22px;position:relative}.box h2{padding-right:44px;font-size:1.5rem}
 .x{position:absolute;right:10px;top:10px;width:44px;height:44px;font-size:1.8rem;cursor:pointer;background:none;border:0;color:var(--muted)}.x:hover{color:#fff}
@@ -65,7 +69,7 @@ footer{background:rgba(2,4,14,.7);border-top:1px solid var(--line);color:var(--m
 <blockquote>« Un candidat bien préparé est avant tout un candidat qui comprend. Mon objectif n'est pas simplement de l'aider à mémoriser des réponses, mais de lui permettre de comprendre les règles, de reconnaître les situations et d'aborder son examen avec confiance. »</blockquote></section>
 
 <section id="packs"><h2>Les packs de préparation</h2>
-<p>Le pack Essentiel donne accès aux PDF pendant 1 mois. Les trois autres packs donnent accès pendant 2 mois. <strong>Paiement en crypto-monnaie : jusqu'à 20 % de réduction</strong> (5 %, 10 %, 15 % ou 20 % selon le pack).</p>
+<p>Le pack Essentiel donne accès aux PDF pendant 1 mois. Les trois autres packs donnent accès pendant 2 mois. <strong>Paiement en crypto-monnaie : jusqu'à 20 % de réduction</strong> (5 %, 10 %, 15 % ou 20 % selon le pack) et réception automatique du PDF.</p>
 <div class="grid">
 <div class="card"><h3>Pack Essentiel</h3><div class="price">1 000 SEK</div><p class="crypto">En crypto : <b>950 SEK</b> (-5 %)</p><p class="dur">Accès 1 mois</p><ul><li>PDF du mois</li><li>Réponses commentées</li><li>Fiche des erreurs fréquentes</li><li>Mini-test d'autoévaluation</li></ul><a class="btn" href="#" data-pack="Essentiel">Commander</a></div>
 <div class="card"><h3>Pack Communauté</h3><div class="price">1 900 SEK</div><p class="crypto">En crypto : <b>1 710 SEK</b> (-10 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Essentiel</li><li>Mise à jour du mois suivant</li><li>Accès au groupe de candidats</li></ul><a class="btn" href="#" data-pack="Communauté">Commander</a></div>
@@ -83,7 +87,10 @@ footer{background:rgba(2,4,14,.7);border-top:1px solid var(--line);color:var(--m
 <label>E-mail<input id="em" type="email" autocomplete="email" required></label>
 <label>Téléphone<input id="tel" type="tel" autocomplete="tel"></label>
 <label>Date d'examen prévue (si connue)<input id="dt" type="date"></label>
-<label>Mode de paiement<select id="pay"><option value="Crypto-monnaie">Crypto-monnaie (réduction de 5 à 20 %)</option><option value="Virement bancaire">Virement bancaire</option></select></label>
+<div class="lbl">Mode de paiement</div>
+<div class="opts"><input type="hidden" id="pay" value="Crypto-monnaie">
+<button type="button" class="opt" data-v="Crypto-monnaie" aria-pressed="true"><span class="tag">⚡ Réception automatique</span><b>Crypto-monnaie</b><span class="op" id="pc"></span><small>Réduction de 5 à 20 % selon le pack. Votre PDF vous est envoyé automatiquement dès que le paiement est confirmé.</small></button>
+<button type="button" class="opt" data-v="Virement bancaire" aria-pressed="false"><span class="tag slow">🕒 Sous 24 h</span><b>Virement bancaire</b><span class="op" id="pv"></span><small>Prix normal, sans réduction. PDF envoyé sous 24 h après la confirmation du virement.</small></button></div>
 <div id="coinw"><label>Crypto-monnaie<select id="coin"><option value="TRON">TRON (TRX)</option><option value="DOGE">Dogecoin (DOGE)</option></select></label></div>
 <div class="err" id="err"></div><button class="btn" id="sb" type="submit" style="margin-top:18px;width:100%">Envoyer la commande</button></form>
 <div id="pan"></div></div></div>
@@ -113,7 +120,8 @@ const bq=(q,fx,src)=>Promise.all([tf('https://data-api.binance.vision/api/v3/tic
 const be=()=>bq('EUR','EUR','Binance (EUR) + Frankfurter');
 const bn=()=>bq('USDT','USD','Binance (USDT) + Frankfurter');
 const getRate=c=>cg().catch(be).catch(bn).then(o=>{const v=o[c];if(!(v>0))throw 0;return{v:v,src:o.src,t:new Date()}}).catch(()=>({v:REF[c].v,src:'cours de référence du '+REF[c].d+' (sources en direct indisponibles)',t:new Date(),ref:true,d:REF[c].d}));
-function tog(){$('coinw').style.display=$('pay').value==='Crypto-monnaie'?'block':'none'}
+function upd(){const p=$('pack').value;$('pc').textContent=fmt(tot(p))+' (-'+PR[p][1]+' %)';$('pv').textContent=fmt(PR[p][0])}
+function tog(){const v=$('pay').value;$('coinw').style.display=v==='Crypto-monnaie'?'block':'none';document.querySelectorAll('.opt').forEach(b=>{const s=b.dataset.v===v;b.classList.toggle('sel',s);b.setAttribute('aria-pressed',s)});upd()}
 function openM(p){clearInterval(tmr);tmr=null;ord=null;if(p)$('pack').value=p;$('f').style.display='block';$('pan').style.display='none';$('err').textContent='';tog();$('modal').classList.add('open');document.body.classList.add('lock')}
 function closeG(){$('guide').classList.remove('open')}
 function closeM(){closeG();$('modal').classList.remove('open');document.body.classList.remove('lock')}
@@ -144,7 +152,8 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'applica
 }else{const vis=(p==='Coaching'||p==='Urgence')?`<p>Nous allons aussi vous contacter par téléphone ou par e-mail pour confirmer votre numéro WhatsApp, afin d'organiser votre visioconférence et d'échanger plus facilement.</p>`:'';
 $('pan').innerHTML=`<h2>Votre inscription</h2><h3>Merci !</h3><p>Merci ${esc(o.pn)} ${esc(o.nm)} ! Votre inscription est bien enregistrée.</p><p>Nous allons vous contacter par e-mail (<b>${esc(o.em)}</b>) pour vous communiquer les coordonnées bancaires et les instructions de virement. Pensez à vérifier vos courriers indésirables.</p><p>Une fois le virement effectué, vous recevrez votre PDF sous 24 h après la confirmation de votre paiement. Un virement instantané est confirmé aussitôt ; pour un virement classique, comptez 24 h en plus des délais bancaires.</p>${vis}<p>Si vous n'avez rien reçu passé ce délai, ouvrez l'onglet « Réclamation » : il se trouve dans le menu en haut de la page (icône ☰ sur mobile) et en bas de page. <a href='reclamation.html'>Faire une réclamation</a></p>`;$('f').style.display='none';$('pan').style.display='block'}}
 document.querySelectorAll('[data-pack]').forEach(a=>a.onclick=e=>{e.preventDefault();openM(a.dataset.pack)});
-$('pay').onchange=tog;$('cl').onclick=closeM;$('gx').onclick=closeG;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{$('pay').value=b.dataset.v;tog()});
+$('pack').onchange=upd;$('cl').onclick=closeM;$('gx').onclick=closeG;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('guide').classList.contains('open'))closeG();else closeM()}});
 $('bg').onclick=()=>{const o=$('nav').classList.toggle('open');$('bg').setAttribute('aria-expanded',o)};
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{$('nav').classList.remove('open');$('bg').setAttribute('aria-expanded','false')}));
