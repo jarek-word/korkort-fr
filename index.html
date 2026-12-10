@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1f3a">
 <meta name="description" content="PDF de 95 questions pour préparer le permis de conduire suédois (körkort B), rédigé par Erik Johansson, ancien cadre de Trafikverket. Jusqu'à 20 % de réduction en crypto-monnaie.">
 <title>Examen Permis de Conduire – Préparation au körkort suédois</title>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('js')</script>
 <style>:root{--bg:#f6f7f9;--surface:#fff;--ink:#14213d;--muted:#5b6678;--navy:#0b1f3a;--blue:#1e4fa3;--gold:#b8903a;--line:#e3e7ee;--serif:Georgia,'Iowan Old Style','Times New Roman',serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.7;color:var(--ink);background:var(--bg)}body.lock{overflow:hidden}
@@ -29,6 +30,13 @@ blockquote{border-left:4px solid var(--gold);margin:24px 0;padding:16px 20px;fon
 .chart{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.05)}.chart svg{display:block;width:100%;height:auto}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05)}
 table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f0f3f8;color:var(--navy);font-weight:700;font-size:.85rem}tr:last-child td{border-bottom:0}td.n,th.n{text-align:right}tr.tot td{font-weight:700;background:#f6f7f9}td.top{color:#1f6b3f;font-weight:700}
+.kpi,td.n,.chart text{font-variant-numeric:tabular-nums}
+.js .chart polyline{stroke-dasharray:1;stroke-dashoffset:1}.js .chart polygon{opacity:0}.js .chart circle{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3)}.js .chart .vals text{opacity:0}.js .tw tbody tr{opacity:0;transform:translateY(8px)}
+.chart.in polyline{animation:draw 1.8s linear forwards}.chart.in polygon{animation:fade 1s ease 1.2s forwards}.chart.in circle{animation:pop .45s ease-out forwards}.chart.in .vals text{animation:fade .5s ease forwards}.tw.in tbody tr{animation:rowin .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}@keyframes pop{to{opacity:1;transform:scale(1)}}@keyframes rowin{to{opacity:1;transform:none}}
+.chart.in circle:nth-child(2){animation-delay:.225s}.chart.in circle:nth-child(3){animation-delay:.45s}.chart.in circle:nth-child(4){animation-delay:.675s}.chart.in circle:nth-child(5){animation-delay:.9s}.chart.in circle:nth-child(6){animation-delay:1.125s}.chart.in circle:nth-child(7){animation-delay:1.35s}.chart.in circle:nth-child(8){animation-delay:1.575s}.chart.in circle:nth-child(9){animation-delay:1.8s}
+.chart.in .vals text:nth-child(2){animation-delay:.225s}.chart.in .vals text:nth-child(3){animation-delay:.45s}.chart.in .vals text:nth-child(4){animation-delay:.675s}.chart.in .vals text:nth-child(5){animation-delay:.9s}.chart.in .vals text:nth-child(6){animation-delay:1.125s}.chart.in .vals text:nth-child(7){animation-delay:1.35s}.chart.in .vals text:nth-child(8){animation-delay:1.575s}.chart.in .vals text:nth-child(9){animation-delay:1.8s}
+.tw.in tbody tr:nth-child(2){animation-delay:.08s}.tw.in tbody tr:nth-child(3){animation-delay:.16s}.tw.in tbody tr:nth-child(4){animation-delay:.24s}.tw.in tbody tr:nth-child(5){animation-delay:.32s}.tw.in tbody tr:nth-child(6){animation-delay:.4s}.tw.in tbody tr:nth-child(7){animation-delay:.48s}.tw.in tbody tr:nth-child(8){animation-delay:.56s}.tw.in tbody tr:nth-child(9){animation-delay:.64s}.tw.in tbody tr:nth-child(10){animation-delay:.72s}
 form label,.lbl{display:block;margin:14px 0 0;font-weight:600;font-size:.9rem;color:var(--ink)}
 input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid #cbd3df;border-radius:8px;font-size:16px;font-family:inherit;margin-top:4px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,163,.15)}textarea{min-height:110px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
@@ -84,32 +92,32 @@ footer{background:var(--navy);color:#b6c2d6;text-align:center;padding:32px 20px;
 <div class="card"><h3>Pack Urgence</h3><div class="price">5 000 SEK</div><p class="crypto">En crypto : <b>4 000 SEK</b> (-20 %)</p><p class="dur">Accès 2 mois</p><ul><li>Tout le pack Coaching</li><li>Assistance rapide</li></ul><a class="btn" href="#" data-pack="Urgence">Commander</a></div></div></section>
 
 <section id="resultats"><h2>Les résultats de nos candidats</h2>
-<div class="grid kpis">
-<div class="card"><div class="kpi">8 609 / 8 946</div><p class="dur" style="margin:0">candidats reçus</p></div>
-<div class="card"><div class="kpi">96,2 %</div><p class="dur" style="margin:0">de réussite globale</p></div>
-<div class="card"><div class="kpi">100 %</div><p class="dur" style="margin:0">de réussite avec les packs Coaching et Urgence</p></div></div>
+<div class="grid kpis" data-step="150">
+<div class="card"><div class="kpi"><span class="cnt" data-to="8609">8 609</span> / <span class="cnt" data-to="8946">8 946</span></div><p class="dur" style="margin:0">candidats reçus</p></div>
+<div class="card"><div class="kpi"><span class="cnt" data-to="96.2" data-d="1" data-s=" %">96,2 %</span></div><p class="dur" style="margin:0">de réussite globale</p></div>
+<div class="card"><div class="kpi"><span class="cnt" data-to="100" data-s=" %">100 %</span></div><p class="dur" style="margin:0">de réussite avec les packs Coaching et Urgence</p></div></div>
 
 <h3>Évolution du taux de réussite, 2018 – 2026</h3>
-<div class="chart"><svg viewBox="0 -8 660 280" role="img" aria-label="Courbe du taux de réussite par année de 2018 à 2026">
+<div class="chart" data-step="225"><svg viewBox="0 -8 660 280" role="img" aria-label="Courbe du taux de réussite par année de 2018 à 2026">
 <g stroke="#e3e7ee"><line x1="50" y1="20" x2="610" y2="20"/><line x1="50" y1="90" x2="610" y2="90"/><line x1="50" y1="160" x2="610" y2="160"/><line x1="50" y1="230" x2="610" y2="230"/></g>
 <g font-size="12" fill="#5b6678" text-anchor="end"><text x="42" y="24">100 %</text><text x="42" y="94">90 %</text><text x="42" y="164">80 %</text><text x="42" y="234">70 %</text></g>
 <polygon points="50,31.2 120,30.5 190,208.3 260,75.3 330,85.8 400,20 470,20 540,21.4 610,20 610,230 50,230" fill="rgba(30,79,163,.10)"/>
-<polyline points="50,31.2 120,30.5 190,208.3 260,75.3 330,85.8 400,20 470,20 540,21.4 610,20" fill="none" stroke="#1e4fa3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline pathLength="1" points="50,31.2 120,30.5 190,208.3 260,75.3 330,85.8 400,20 470,20 540,21.4 610,20" fill="none" stroke="#1e4fa3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <g fill="#fff" stroke="#1e4fa3" stroke-width="2.5"><circle cx="50" cy="31.2" r="4.5"/><circle cx="120" cy="30.5" r="4.5"/><circle cx="190" cy="208.3" r="4.5"/><circle cx="260" cy="75.3" r="4.5"/><circle cx="330" cy="85.8" r="4.5"/><circle cx="400" cy="20" r="4.5"/><circle cx="470" cy="20" r="4.5"/><circle cx="540" cy="21.4" r="4.5"/><circle cx="610" cy="20" r="4.5"/></g>
-<g font-size="12" font-weight="700" fill="#0b1f3a" text-anchor="middle"><text x="50" y="19">98,4 %</text><text x="120" y="18">98,5 %</text><text x="190" y="196">73,1 %</text><text x="260" y="63">92,1 %</text><text x="330" y="74">90,6 %</text><text x="400" y="8">100 %</text><text x="470" y="8">100 %</text><text x="540" y="9">99,8 %</text><text x="610" y="8">100 %</text></g>
+<g class="vals" font-size="12" font-weight="700" fill="#0b1f3a" text-anchor="middle"><text class="cnt" x="50" y="19" data-to="98.4" data-d="1" data-s=" %">98,4 %</text><text class="cnt" x="120" y="18" data-to="98.5" data-d="1" data-s=" %">98,5 %</text><text class="cnt" x="190" y="196" data-to="73.1" data-d="1" data-s=" %">73,1 %</text><text class="cnt" x="260" y="63" data-to="92.1" data-d="1" data-s=" %">92,1 %</text><text class="cnt" x="330" y="74" data-to="90.6" data-d="1" data-s=" %">90,6 %</text><text class="cnt" x="400" y="8" data-to="100" data-s=" %">100 %</text><text class="cnt" x="470" y="8" data-to="100" data-s=" %">100 %</text><text class="cnt" x="540" y="9" data-to="99.8" data-d="1" data-s=" %">99,8 %</text><text class="cnt" x="610" y="8" data-to="100" data-s=" %">100 %</text></g>
 <g font-size="12" fill="#5b6678" text-anchor="middle"><text x="50" y="252">2018</text><text x="120" y="252">2019</text><text x="190" y="252">2020</text><text x="260" y="252">2021</text><text x="330" y="252">2022</text><text x="400" y="252">2023</text><text x="470" y="252">2024</text><text x="540" y="252">2025</text><text x="610" y="252">2026</text></g></svg></div>
 
 <h3>Taux de réussite par année</h3>
 <div class="tw"><table><thead><tr><th>Année</th><th class="n">Taux de réussite</th></tr></thead><tbody>
-<tr><td>2018</td><td class="n">98,4 %</td></tr><tr><td>2019</td><td class="n">98,5 %</td></tr><tr><td>2020</td><td class="n">73,1 %</td></tr><tr><td>2021</td><td class="n">92,1 %</td></tr><tr><td>2022</td><td class="n">90,6 %</td></tr><tr><td>2023</td><td class="n top">100 %</td></tr><tr><td>2024</td><td class="n top">100 %</td></tr><tr><td>2025</td><td class="n">99,8 %</td></tr><tr><td>2026</td><td class="n top">100 %</td></tr>
-<tr class="tot"><td>Total 2018 – 2026 (8 609 réussites sur 8 946 candidats, 337 échecs)</td><td class="n">96,2 %</td></tr></tbody></table></div>
+<tr><td>2018</td><td class="n cnt" data-to="98.4" data-d="1" data-s=" %">98,4 %</td></tr><tr><td>2019</td><td class="n cnt" data-to="98.5" data-d="1" data-s=" %">98,5 %</td></tr><tr><td>2020</td><td class="n cnt" data-to="73.1" data-d="1" data-s=" %">73,1 %</td></tr><tr><td>2021</td><td class="n cnt" data-to="92.1" data-d="1" data-s=" %">92,1 %</td></tr><tr><td>2022</td><td class="n cnt" data-to="90.6" data-d="1" data-s=" %">90,6 %</td></tr><tr><td>2023</td><td class="n top cnt" data-to="100" data-s=" %">100 %</td></tr><tr><td>2024</td><td class="n top cnt" data-to="100" data-s=" %">100 %</td></tr><tr><td>2025</td><td class="n cnt" data-to="99.8" data-d="1" data-s=" %">99,8 %</td></tr><tr><td>2026</td><td class="n top cnt" data-to="100" data-s=" %">100 %</td></tr>
+<tr class="tot"><td>Total 2018 – 2026 (8 609 réussites sur 8 946 candidats, 337 échecs)</td><td class="n cnt" data-to="96.2" data-d="1" data-s=" %">96,2 %</td></tr></tbody></table></div>
 
 <h3>Résultats par pack</h3>
 <div class="tw"><table><thead><tr><th>Pack</th><th class="n">Taux de réussite</th><th class="n">Part des souscriptions</th><th class="n">Part des échecs</th></tr></thead><tbody>
-<tr><td>Coaching</td><td class="n top">100 %</td><td class="n">29 %</td><td class="n">0 %</td></tr>
-<tr><td>Urgence</td><td class="n top">100 %</td><td class="n">42 %</td><td class="n">0 %</td></tr>
-<tr><td>Communauté</td><td class="n">90,8 %</td><td class="n">11 %</td><td class="n">27 %</td></tr>
-<tr><td>Essentiel</td><td class="n">84,7 %</td><td class="n">18 %</td><td class="n">73 %</td></tr></tbody></table></div></section>
+<tr><td>Coaching</td><td class="n top cnt" data-to="100" data-s=" %">100 %</td><td class="n cnt" data-to="29" data-s=" %">29 %</td><td class="n cnt" data-to="0" data-s=" %">0 %</td></tr>
+<tr><td>Urgence</td><td class="n top cnt" data-to="100" data-s=" %">100 %</td><td class="n cnt" data-to="42" data-s=" %">42 %</td><td class="n cnt" data-to="0" data-s=" %">0 %</td></tr>
+<tr><td>Communauté</td><td class="n cnt" data-to="90.8" data-d="1" data-s=" %">90,8 %</td><td class="n cnt" data-to="11" data-s=" %">11 %</td><td class="n cnt" data-to="27" data-s=" %">27 %</td></tr>
+<tr><td>Essentiel</td><td class="n cnt" data-to="84.7" data-d="1" data-s=" %">84,7 %</td><td class="n cnt" data-to="18" data-s=" %">18 %</td><td class="n cnt" data-to="73" data-s=" %">73 %</td></tr></tbody></table></div></section>
 
 <footer><strong style="color:#fff">© Examen Permis de Conduire</strong> – Préparation au permis de conduire suédois<br><a href="reclamation.html">Réclamation</a></footer>
 
@@ -134,6 +142,13 @@ footer{background:var(--navy);color:#b6c2d6;text-align:center;padding:32px 20px;
 <h2>Acheter de la crypto par carte</h2><div id="gbody"></div></div></div>
 
 <script>
+(function(){if(!document.documentElement.classList.contains('js'))return;
+const fm=(v,d)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const set=(e,v)=>{e.textContent=fm(v,+e.dataset.d||0)+(e.dataset.s||'')};
+document.querySelectorAll('.cnt').forEach(e=>set(e,0));
+const run=(e,delay)=>{const to=parseFloat(e.dataset.to);setTimeout(()=>{const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/1400);set(e,to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else set(e,to)};requestAnimationFrame(f)},delay)};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const b=en.target;io.unobserve(b);b.classList.add('in');const st=+b.dataset.step||0;b.querySelectorAll('.cnt').forEach((e,i)=>{let d=i*st;if(b.classList.contains('tw')){const tr=e.closest('tr');d=[].indexOf.call(tr.parentNode.children,tr)*80}run(e,d)})}),{threshold:.25});
+document.querySelectorAll('.kpis,.chart,.tw').forEach(b=>io.observe(b))})();
 const KEY='4f0dc39d-579b-4cdc-934d-4cde454ebf40';
 const ADDR={TRON:{n:'TRON (TRX)',s:'TRX',a:'TU37EKvoRPUM7gwTuVn4WS7YHaPy2hDo85'},DOGE:{n:'Dogecoin (DOGE)',s:'DOGE',a:'DNPukTMQghgy8ir5RUJSTKJ4FYT7TSt3KY'}};
 const PART={TRON:[['Paybis','https://paybis.com/buy-tron/'],['FastChange','https://fastchange.me/change/visamastercard_eur-itez_trx'],['Crypster','https://crypster.net/deal/visamastercard_eur-itez_trx']],DOGE:[['Paybis','https://paybis.com/buy-dogecoin/'],['FirstBTC','https://first-btc.io/exchange/cardeur-to-doge']]};
